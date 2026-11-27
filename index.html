@@ -11,19 +11,20 @@
 /* RSM brand world: paper, yellow, ink surfaces; red is the thread (labels, numbers, knots), yellow means act; 4px ink borders, hard offset shadows, square corners. Single theme by design. */
 :root{
   --paper:#F5F1E8; --ink:#1C1815; --yellow:#E8C94A; --red:#B30006; --red-lift:#E11E24; --muted:#5E564B; --cyan:#00BFD3;
-  --rule:rgba(28,24,21,.05);
+  --rule:rgba(28,24,21,.12);
   --display:"Fraunces",Georgia,"Times New Roman",serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box;border-radius:0}
-html,body{margin:0;height:100%}
-body{
+html,body{margin:0}
+html{min-height:100%;
   background-color:var(--paper);
   background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
   background-size:10px 10px;
-  color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased;
 }
+body{background:transparent;color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;background:var(--paper);opacity:.82;pointer-events:none;z-index:-1}
 button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:900;text-transform:uppercase;margin:0;line-height:.95;letter-spacing:-.005em;text-wrap:balance;font-variation-settings:"opsz" 144}
 .knot{color:var(--red)}
@@ -275,6 +276,164 @@ ol.fixes li::before{content:counter(f);font:900 28px/1 var(--display);color:var(
 .veto{border:3px solid var(--ink);background:var(--ink);color:var(--paper);padding:10px 14px;font:italic 400 16px var(--display)}
 .veto b{font:900 14px var(--display);text-transform:uppercase;color:var(--red-lift);font-style:normal;margin-right:6px}
 @media (max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+/* Internal engine components */
+.seg{display:inline-flex;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:var(--paper);flex:none}
+.seg button{border:0;border-left:3px solid var(--ink);background:var(--paper);padding:7px 14px;font:900 12px/1 var(--display);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;min-width:52px}
+.seg button:first-child{border-left:0}
+.seg button:hover{background:#FFF4C9}
+.seg button.on{background:var(--yellow)}
+.seg button.on.neg{background:var(--ink);color:var(--red-lift)}
+.seg button.on.auto{background:var(--paper);box-shadow:inset 0 0 0 3px var(--yellow)}
+.seg button.on.auto.neg{background:var(--paper);color:var(--red);box-shadow:inset 0 0 0 3px var(--ink)}
+.segwrap{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.srcnote{font:italic 600 10px var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.dimblock{border:3px solid var(--ink);background:#FBF8F1;padding:16px 18px;display:flex;flex-direction:column}
+.dimblock>header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.dimblock>header h3{font-size:22px}
+.dimblock>header h3 span{font:italic 600 12px var(--display);color:var(--red);margin-left:8px;letter-spacing:.04em}
+.dimblock>header p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.dimscore{font:900 40px/1 var(--display);color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dimscore small{font-size:16px;color:var(--ink)}
+.test{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;padding:12px 0;border-bottom:2px solid rgba(28,24,21,.15);align-items:center}
+.test:last-of-type{border-bottom:0}
+.tq{font-weight:600;font-size:15px}
+.th{font-size:13px;color:var(--muted)}
+.appread{font:italic 400 13px/1.4 var(--display);color:var(--ink);margin-top:4px}
+.atag{display:inline-block;font:700 9px/1.5 var(--body);text-transform:uppercase;letter-spacing:.06em;border:2px solid var(--ink);padding:0 5px;margin-right:6px;font-style:normal;background:var(--yellow)}
+.qmark{color:var(--red);font-weight:900}
+.livebar{position:sticky;top:0;z-index:3;background:var(--ink);color:var(--paper);padding:12px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:6px 6px 0 var(--red)}
+.livebar .big{font:900 34px/1 var(--display);color:var(--red-lift);font-variant-numeric:tabular-nums}
+.livebar .big small{font-size:15px;color:var(--paper)}
+.livebar span{font-size:14px}
+.livebar b{color:var(--yellow)}
+details.notes summary{cursor:pointer;font:italic 600 12px var(--display);text-transform:uppercase;color:var(--red);padding-top:10px;list-style:none}
+details.notes summary::-webkit-details-marker{display:none}
+details.notes .two{margin-top:8px}
+.cq{border:3px solid var(--ink);background:#FBF8F1;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.cq .cqh{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:start}
+.cq .cqn{font:900 30px/1 var(--display);color:var(--red)}
+.cq .cqt{font:italic 400 19px/1.35 var(--display)}
+.cq .inline{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.cq .inline span{font-size:14px;font-weight:600}
+.st{font:700 10px/1.6 var(--body);text-transform:uppercase;letter-spacing:.05em;border:2px solid var(--ink);padding:1px 8px;white-space:nowrap;background:var(--paper)}
+.st.ok{background:var(--yellow)}
+.st.bad{background:var(--ink);color:var(--red-lift)}
+.st.na{color:var(--muted);border-color:var(--muted)}
+.basicrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:2px solid rgba(28,24,21,.15)}
+.basicrow b{font:900 16px var(--display);text-transform:uppercase;display:block}
+.basicrow span{font-size:13px;color:var(--muted)}
+.failist{margin:8px 0 0;padding-left:18px;font-size:14px}
+.verdictband .failist{color:var(--paper)}
+.toolbar{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.toolbar .tl{font:italic 600 12px var(--display);text-transform:uppercase;color:var(--red);margin-right:6px}
+.board{border:3px solid var(--ink);background:#FFFDF6;padding:16px 18px;line-height:2;max-height:420px;overflow:auto}
+.tok{display:inline;border:0;background:transparent;padding:3px 2px;margin:0;cursor:pointer;font:500 16px/2 var(--body);white-space:pre-wrap;text-align:left;color:var(--ink)}
+.tok:hover{background:#FFF0B3}
+.tok.flag{box-shadow:inset 0 -3px 0 rgba(179,0,6,.45)}
+.tok.cut{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px;color:var(--muted);box-shadow:none}
+.tok.elev{background:var(--yellow);box-shadow:inset 0 0 0 2px var(--ink)}
+.tok.sp{cursor:default;padding:0}
+.tok.sp:hover{background:transparent}
+.swings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.swing{border:3px solid var(--ink);background:#FBF8F1;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.swing header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.swing h3{font-size:18px}
+.swing h3 em{font:900 22px var(--display);color:var(--red);font-style:normal;margin-right:8px}
+.sugs{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.sug{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;border-bottom:1px solid rgba(28,24,21,.15);padding-bottom:6px}
+.sug q{quotes:none;font-weight:600}
+.sug i{display:block;color:var(--red);font:italic 400 12px var(--display)}
+.gauge{position:relative;height:20px;border:3px solid var(--ink);background:#fff}
+.gauge i{display:block;height:100%;background:var(--ink)}
+.gauge .ten{position:absolute;left:50%;top:-8px;bottom:-8px;width:3px;background:var(--red)}
+.gauge .ten::after{content:"10 SEC";position:absolute;top:-16px;left:-18px;font:italic 600 10px var(--display);color:var(--red);white-space:nowrap}
+.fixbox{background:var(--ink);color:var(--paper);padding:18px 20px;box-shadow:8px 8px 0 var(--red);display:flex;flex-direction:column;gap:12px}
+.fixbox pre{white-space:pre-wrap;margin:0;font:600 17px/1.55 var(--body);color:var(--paper)}
+.fixbox .label{color:var(--yellow)}
+.fixstats{display:flex;gap:22px;flex-wrap:wrap;font-size:13px}
+.fixstats b{font:900 26px/1 var(--display);color:var(--red-lift);display:block}
+.lc{display:flex;flex-direction:column;border-top:3px solid var(--ink)}
+.lcrow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid rgba(28,24,21,.15);font-size:13px;align-items:baseline}
+.lctag{font:700 9px/1.6 var(--body);text-transform:uppercase;letter-spacing:.05em;border:2px solid var(--ink);text-align:center;background:var(--paper)}
+.lctag.ok{background:var(--yellow)} .lctag.bad{background:var(--ink);color:var(--red-lift)} .lctag.na{color:var(--muted);border-color:var(--muted)}
+.lcrow b{font-weight:700}
+.planrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:2px solid rgba(28,24,21,.15);align-items:start}
+.planrow .pt{font-weight:600}
+.planrow .pf{font-size:14px;color:var(--muted)}
+.planrow.done .pt,.planrow.done .pf{text-decoration:line-through;text-decoration-color:var(--red);opacity:.6}
+.plandim{font:900 16px var(--display);text-transform:uppercase;margin:14px 0 2px}
+.plandim span{color:var(--red)}
+.tickbox{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:3px solid var(--ink);background:var(--paper);margin:0;cursor:pointer;display:grid;place-items:center}
+.tickbox:checked{background:var(--ink)}
+.tickbox:checked::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--red-lift)}
+.wlist{margin:0;padding-left:0;list-style:none;font-size:14px;display:flex;flex-direction:column;gap:3px}
+.wlist li::before{content:"+ ";font-weight:900}
+.flist{margin:0;padding-left:0;list-style:none;font-size:14px;display:flex;flex-direction:column;gap:3px}
+.flist li::before{content:"× ";font-weight:900;color:var(--red)}
+.flist li.un{color:var(--muted)}
+.vsel{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+.gate.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.gate.g3{grid-template-columns:1fr}.swings{grid-template-columns:1fr}.cq .cqh{grid-template-columns:32px 1fr}.cq .cqh .st{grid-column:2}}
+@media (max-width:640px){.test{grid-template-columns:1fr}.segwrap{align-items:flex-start}}
+
+/* Rulebook */
+#rbbtn.on{background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--red)}
+.headrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rulelink{border:2px solid var(--ink);background:var(--paper);padding:3px 10px;font:900 11px/1.4 var(--display);text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+.rulelink:hover,.rulelink:focus-visible{background:var(--yellow)}
+.rbtop{margin-bottom:18px}
+.rbnav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px;position:sticky;top:0;z-index:4;background:var(--paper);padding:10px 0;border-bottom:3px solid var(--ink)}
+.rbnav button{border:3px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);padding:6px 12px;font:900 12px/1 var(--display);text-transform:uppercase;cursor:pointer}
+.rbnav button:hover,.rbnav button:focus-visible{background:var(--yellow);transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.rbwrap{display:flex;flex-direction:column;gap:40px}
+.rbsec{scroll-margin-top:70px}
+.rbsec.yel{background:var(--yellow)}
+.rbsec.yel .rbcard{background:var(--paper)}
+.rbsec.ink{background:var(--ink);color:var(--paper);box-shadow:11px 11px 0 var(--red)}
+.rbsec.ink .label{color:var(--yellow)}
+.rbsec.ink .knot{color:var(--red-lift)}
+.rbsec.ink .lede,.rbsec.ink .rbp{color:var(--paper)}
+.rbsec.ink .rbrow{border-color:rgba(245,241,232,.25)}
+.rbsec.ink .rbrow div span{color:var(--paper)}
+.rbsec.ink .verdict{min-width:220px;text-align:center;box-shadow:4px 4px 0 var(--red)}
+.rbsec.ink .verdict.ship{color:var(--ink)}
+.rbsec.ink .verdict.rev,.rbsec.ink .verdict.simp{background:var(--paper);color:var(--red)}
+.rbsec.ink .verdict.kill{border-color:var(--red-lift);color:var(--red-lift)}
+.rbgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.rbgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rbcard{border:3px solid var(--ink);background:#FBF8F1;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rbh3{font-size:20px}
+.rbp{margin:0;font-size:15px;max-width:68ch}
+.rbol,.rbul{margin:0;padding-left:20px;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.rbsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.rbsteps li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;background:var(--paper);border:3px solid var(--ink);padding:12px}
+.rbsteps b{font:900 17px/1.1 var(--display);text-transform:uppercase;display:block}
+.rbsteps span{font-size:13px;color:var(--muted)}
+.rbn{font:900 32px/1 var(--display);color:var(--red)}
+.rbsteps .rbn{color:var(--red)}
+.rbrows{display:flex;flex-direction:column;border-top:4px solid var(--ink)}
+.rbsec.ink .rbrows{border-top-color:var(--paper)}
+.rbrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:2px solid rgba(28,24,21,.15);align-items:center}
+.rbrow b{display:block;font-weight:700}
+.rbrow span{font-size:14px;color:var(--muted)}
+.rbrow .rbn{min-width:34px}
+.rbdim{border:3px solid var(--ink);background:#FBF8F1}
+.rbdim>header{padding:14px 18px;border-bottom:3px solid var(--ink);background:var(--paper)}
+.rbdim>header h3{font-size:22px}
+.rbdim>header h3 span{font:italic 600 12px var(--display);color:var(--red);margin-left:8px;letter-spacing:.04em}
+.rbdim>header p{margin:4px 0 0;font:italic 400 16px var(--display)}
+.rbtest{display:grid;grid-template-columns:46px minmax(0,1.4fr) minmax(0,1fr);gap:14px;padding:14px 18px;border-bottom:2px solid rgba(28,24,21,.12);align-items:start}
+.rbtest:last-child{border-bottom:0}
+.rbid{font:900 20px/1.2 var(--display);color:var(--red)}
+.rbtest b{display:block;font-weight:600}
+.rbhelp{display:block;font-size:13px;color:var(--muted)}
+.rbauto{display:block;font:italic 400 13px/1.4 var(--display);margin-top:6px}
+.rbfix{font-size:14px;border-left:3px solid var(--red);padding-left:12px}
+.rbfix .label{display:block;margin-bottom:2px}
+.rbwords{display:flex;flex-wrap:wrap;gap:6px}
+.rbwords span{border:2px solid var(--ink);padding:1px 8px;font-size:13px;background:var(--paper)}
+@media (max-width:760px){.rbgrid,.rbgrid.three{grid-template-columns:1fr}.rbtest{grid-template-columns:40px 1fr}.rbtest .rbfix{grid-column:2}.rbrow{grid-template-columns:1fr}.rbsec.ink .verdict{min-width:0;justify-self:start}}
 </style>
 </head>
 <body>
@@ -293,6 +452,7 @@ ol.fixes li::before{content:counter(f);font:900 28px/1 var(--display);color:var(
 <div class="app">
   <aside class="rail">
     <button class="btn primary" data-act="new" type="button">Pull a new thread</button>
+    <button class="btn" id="rbbtn" data-act="rules" type="button">The rulebook</button>
     <div class="lib-head"><p class="label">Your ideas</p><span id="libcount" class="muted" style="font-size:12px"></span></div>
     <div class="lib" id="lib"></div>
     <div class="lib-head" id="exhead"><p class="label">Examples</p></div>
@@ -306,14 +466,56 @@ ol.fixes li::before{content:counter(f);font:900 28px/1 var(--display);color:var(
 (function(){
 "use strict";
 
-/* ---------- Doctrine ---------- */
+/* =========================================================
+   RED STRING SCORER. Internal engine. No outside calls.
+   Order: Brief, The Crazy One, The Simple Stick, Questions (RED+ tests), Score, Work it, Approve.
+   ========================================================= */
+
+const $ = (s, r=document) => r.querySelector(s);
+const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => "i" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const clone = o => JSON.parse(JSON.stringify(o == null ? null : o));
+const fmtDate = t => t ? new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric"}) : "";
+const PASS = 40;
+const BUDGET_SECONDS = 10;
+const WORDS_PER_SECOND = 4;
+
+/* ---------- Doctrine data ---------- */
 const DIMS = [
-  {k:"relevance", name:"Relevance", sub:"Guest Reality", q:"Does this connect to something the guest actually cares about in real life right now?"},
-  {k:"ease", name:"Ease", sub:"Zero Friction Understanding", q:"Can a first time guest understand this instantly and know what to do next?"},
-  {k:"distinction", name:"Distinction", sub:"Only We Could Do This", q:"Could a competitor say this and get away with it?"},
-  {k:"clarity", name:"Clarity Architect", sub:"Steve Lens", q:"Is the idea so clear and specific it needs no explanation?"},
-  {k:"emotion", name:"Emotion Engine", sub:"Phil Lens", q:"Does this move someone and give them a role to play?"}
+  {k:"relevance", name:"Relevance", sub:"Guest Reality", q:"Does this connect to something the guest actually cares about in real life right now"},
+  {k:"ease", name:"Ease", sub:"Zero Friction Understanding", q:"Can a first time guest understand this instantly and know what to do next"},
+  {k:"distinction", name:"Distinction", sub:"Only We Could Do This", q:"Could a competitor say this and get away with it"},
+  {k:"clarity", name:"Clarity Architect", sub:"Steve Lens", q:"Is the idea so clear and specific it needs no explanation"},
+  {k:"emotion", name:"Emotion Engine", sub:"Phil Lens", q:"Does this move someone and give them a role to play"}
 ];
+const TESTS = [
+  {id:"R1", d:"relevance", q:"Is it built on a real guest need or moment, not on something we want to sell", help:"Start from the guest's life, not the menu or the margin.", pass:"Built on a real guest moment.", fail:"Built on what we want to sell.", fix:"Rebuild the lead around the guest's real moment, not the item we want to move."},
+  {id:"R2", auto:"Counts you, your against we, us, our. Yes when the guest words win.", d:"relevance", q:"Is the guest the main character, more than the restaurant", help:"Count the you lines against the we lines.", pass:"The guest is the main character.", fail:"The restaurant is the main character.", fix:"Rewrite so the guest is the subject. Cut the we sentences."},
+  {id:"R3", d:"relevance", q:"Does it matter right now, this week or this season, for this audience", help:"Timing is relevance.", pass:"Lands on a moment happening now.", fail:"Could run any week of the year.", fix:"Tie it to a moment that is happening now for this guest."},
+  {id:"R4", d:"relevance", q:"Is the audience specific enough that some people are clearly not the target", help:"Say the Bold: matter more to the right guest.", pass:"Clear about who it is for.", fail:"Talks to everyone, so it lands with no one.", fix:"Name the guest it is for and accept that others will scroll past."},
+  {id:"R5", d:"relevance", q:"Would a real regular recognize their own life in it", help:"Picture three real regulars reading it.", pass:"Regulars would see themselves in it.", fail:"Regulars would not see themselves in it.", fix:"Test it on three real regulars. Keep only what they recognize."},
+  {id:"E1", auto:"No when inside language shows up.", d:"ease", q:"Could a first time guest understand it with zero context", help:"No internal names, program codes or inside language.", pass:"Reads cold for a first time guest.", fail:"Needs context a new guest does not have.", fix:"Cut internal names and inside language a new guest would not know."},
+  {id:"E2", auto:"Counts next action verbs at the start of a clause. Yes only at exactly one.", d:"ease", q:"Is there exactly one next action", help:"One verb the guest can act on.", pass:"One clear next action.", fail:"Zero or several next actions.", fix:"Choose one next action and cut the rest."},
+  {id:"E3", auto:"Words at 4 per second. Yes at 10 seconds or less.", d:"ease", q:"Does it read in ten seconds or less", help:"About 40 words for the busiest reader.", pass:"Reads in ten seconds.", fail:"Takes longer than ten seconds to read.", fix:"Hit it with the Simple Stick until it reads in ten seconds."},
+  {id:"E4", d:"ease", q:"Is the when, where and how clear", help:"The guest knows exactly how to act on it.", pass:"When, where and how are clear.", fail:"The guest cannot tell when, where or how.", fix:"Make the when, where and how impossible to miss."},
+  {id:"E5", auto:"No when any fine print term or an asterisk shows up.", d:"ease", q:"Is it free of fine print, conditions and steps the guest has to remember", help:"Asterisks, limits, exclusions, minimums.", pass:"No fine print to trip on.", fail:"Fine print and conditions add friction.", fix:"Strip the conditions. If the offer needs fine print, simplify the offer."},
+  {id:"D1", d:"distinction", q:"Does it pass the logo cover test", help:"Cover the name. Does it still read as ours?", pass:"Passes the logo cover test.", fail:"Fails the logo cover test.", fix:"Anchor it in something only we own so it reads as ours with the logo covered."},
+  {id:"D2", auto:"No when any generic claim shows up.", d:"distinction", q:"Is it free of generic quality claims", help:"Fresh, delicious, best, quality, friendly, amazing.", pass:"No generic quality claims.", fail:"Leans on generic quality claims.", fix:"Replace the generic claim with one specific proof only we can show."},
+  {id:"D3", d:"distinction", q:"Does it use an asset only we own: a name, ritual, item, voice or place", help:"Distinctive assets do the work the logo should not have to.", pass:"Uses an asset only we own.", fail:"No owned asset in the work.", fix:"Bring in one owned asset: a named item, a ritual, a phrase or our voice."},
+  {id:"D4", d:"distinction", q:"Would a direct competitor be unable to run this as written", help:"Only we could do this.", pass:"A competitor could not run it as written.", fail:"A competitor could run it tomorrow.", fix:"Push it until a competitor could not run it without looking like a copy."},
+  {id:"D5", d:"distinction", q:"Does it challenge a category habit instead of following one", help:"Bullhearted: reject category wallpaper.", pass:"Breaks a category habit.", fail:"Follows the category playbook.", fix:"Name the category habit this breaks, then break it harder."},
+  {id:"C1", auto:"Reads the one idea in the brief. Yes at 25 words or fewer.", d:"clarity", q:"Can you say the idea in one sentence", help:"The one idea in the brief, 25 words or fewer.", pass:"The idea fits in one sentence.", fail:"The idea does not fit in one sentence.", fix:"Write the one sentence. If you cannot, the idea is not ready."},
+  {id:"C2", auto:"No when there is more than one offer or more than one action.", d:"clarity", q:"Is it one idea, not two or three", help:"One offer, one message, one action.", pass:"One idea.", fail:"More than one idea competing.", fix:"Pick one idea and cut the second."},
+  {id:"C3", auto:"Yes when the work has a number or a time.", d:"clarity", q:"Is it specific: real names, numbers, times or details instead of general words", help:"Specific beats clever.", pass:"Specific and concrete.", fail:"General words where details should be.", fix:"Swap general words for one concrete detail: a time, a name, a number."},
+  {id:"C4", d:"clarity", q:"Does it work without a caption, a second post or someone explaining it", help:"If the first page needs a second page, it failed.", pass:"Stands on its own.", fail:"Needs someone to explain it.", fix:"Cut to what stands alone. If it needs explaining, it is not ready."},
+  {id:"C5", auto:"No when any buzzword or hedge shows up.", d:"clarity", q:"Is it free of buzzwords, committee language and hedging", help:"Say the thing.", pass:"Plain and direct.", fail:"Buzzwords or hedging dilute it.", fix:"Cut the buzzwords and hedges. Say the thing."},
+  {id:"M1", auto:"No when the first line opens with a price, a percent, points, the menu or hours.", d:"emotion", q:"Does it make someone feel something before it gives the logistics", help:"Lead with emotion before logistics.", pass:"Leads with feeling.", fail:"Leads with logistics.", fix:"Open with the feeling. Move the logistics to the end."},
+  {id:"M2", d:"emotion", q:"Does it give the guest a role to play, something to be or do, not just buy", help:"Give the audience a role, the way Nike does.", pass:"Gives the guest a role.", fail:"The guest is only a buyer.", fix:"Give the guest a role: who they get to be, not just what they buy."},
+  {id:"M3", d:"emotion", q:"Does it honor someone, a regular, a Gardener or a guest moment, instead of selling specs", help:"Honor people the way Nike honors athletes.", pass:"Honors a person or a moment.", fail:"Sells specs instead of honoring anyone.", fix:"Honor a person or a moment instead of listing what is on the plate."},
+  {id:"M4", d:"emotion", q:"Would someone share it, talk about it or identify with it", help:"Would it come up at the table?", pass:"People would share it.", fail:"Nobody would pass it on.", fix:"Find the line people would repeat to a friend and lead with it."},
+  {id:"M5", d:"emotion", q:"Could a guest say what it stands for in a few words", help:"Emotionally legible.", pass:"Stands for something obvious.", fail:"What it stands for is unclear.", fix:"Make the stand obvious: one feeling, said plainly."}
+];
+const TEST_BY_ID = Object.fromEntries(TESTS.map(t=>[t.id,t]));
 const CHECKS = [
   "The work has one clear idea.",
   "The target audience is obvious.",
@@ -331,123 +533,406 @@ const FIVEQ = [
   "Could anyone else even attempt this",
   "Who will criticize this, and are we fine with that"
 ];
+const CHECK_BASIS = ["Yes on C1 and C2.","An audience in the brief and yes on R4.","Yes on E2.","Yes on D1.","Emotion Engine at 8 or more.","Brand Enabler answered and marked Runs clean.","An objective in the brief, plus a behavior and a metric in Data Hacker.","A one idea in the brief of 25 words or fewer, and yes on C1."];
+const SWINGS = [
+  {q:"What shouldn't be there", d:"Cut it. Words, sections, offers, steps, visual noise. Cut by sentence, phrase or word."},
+  {q:"What needs to stand out more", d:"Elevate it. The one truth gets the most space. Lead with it if it is buried."},
+  {q:"What is the busiest reader's first impression", d:"Picture the person with the least time: a guest ordering at 7am, a GM in a 60 hour week, a regular scrolling. Would they get it in ten seconds?"},
+  {q:"Is it one idea", d:"If there are two, pick one."}
+];
+const STICK_RULES = ["The stick only removes and elevates. It never adds new content.","If the work needs a second page to explain the first page, the first page failed.","Build for the person who runs it, not the person who approves it.","The stick never scores. Clarity Architect already scores simplicity."];
+const STICK_FLAGS = ["Generic claim","Buzzword","Hedge","Filler","Fine print","Inside language","Over 20 words in one chunk","Repeats an earlier chunk","Hashtag, in Words mode","Emoji other than 🌱, for Morning Belle"];
 const VERDICTS = ["Ship now","Revise and rescore","Simplify before revising","Kill it"];
 const BRANDS = ["Morning Belle","The Blue Porch","Bojangles Wyoming","Red String Marketing","Other"];
 const TYPES = ["Campaign concept","Program","Social post","Offer or promo","Menu launch","Event","Tagline or naming","Email","Landing page","Positioning","Other"];
-const PASS = 40;
+const PERSONAS = {guest:"A guest ordering at 7am", gm:"A GM in a 60 hour week", regular:"A regular scrolling between things"};
 
-const DOCTRINE = `You are the Red String Marketing (RSM) review engine for Mike Thorp, Director of Operations and brand leader at Meritage Hospitality Group in Michigan.
-Concepts: Morning Belle (multi location brunch, the core brand), The Blue Porch (late night neighborhood bar), Bojangles franchise in Wyoming, Michigan (marketing advice only).
-Morning Belle context: essential truth is "you can't surprise a stranger". Morning Belle stands for moments and honors regulars, current, future and past. The guest is the main character, never the restaurant. Rewards are earned, never discounts. Team members are called Gardeners. Guest facing copy is ALL CAPS or all lowercase, never title or sentence case. Only the 🌱 emoji. No Meritage or RSM branding on guest assets. Creative filter: Insanely Brunch, Insanely Simple.
-Red String belief: most marketing is noise. Every brand has an essential truth, the red string. Find it, pull it through every expression, remove everything that weakens it. Pillars: Find the Thread, Say the Bold, Insanely Simple, Insanely Great. Tagline: Make It Matter.
-Doctrines: Greg Creed (relevant, easy, distinctive), Steve Jobs (if the work needs explanation it is not ready), Phil Knight (emotionally legible, gives the audience a role to play), Bullhearted (reject category wallpaper), Systems Thinking (it must work in the store with real operators).
-RED+ Filter, five dimensions, each scored 0 to 10:
-relevance (Guest Reality): does this connect to something the guest actually cares about in real life right now?
-ease (Zero Friction Understanding): can a first time guest understand this instantly and know what to do next?
-distinction (Only We Could Do This): could a competitor say this and get away with it? Apply the logo cover test.
-clarity (Clarity Architect, Steve lens): is the idea so clear and specific it needs no explanation?
-emotion (Emotion Engine, Phil lens): does this move someone and give them a role to play?
-Pass is 40 of 50. Sanity checks, not scored: Culture Connector (what human or cultural truth is this attached to, would anyone share it), Brand Enabler (could a GM execute this cleanly), Data Hacker (exact behavior to change, which metric proves it worked).
-Approval checklist, in order: ${CHECKS.map((c,i)=>(i+1)+". "+c).join(" ")}
-Calibration: be a tough, honest reviewer. 10 is rare. 7 is solid. Most first drafts land between 26 and 36. Never inflate. Punish generic quality claims, category cliches, committee language, and more than one idea in a piece.
-Writing rules for everything you write: plain language, specific, short sentences, no hedging, no buzzwords (leverage, utilize, holistic, comprehensive, synergy, delve, nuanced), and never use dashes of any kind as punctuation (no em dash, no en dash, no hyphen between clauses).`;
+/* ---------- Text engine ---------- */
+const WORD_RE = /[A-Za-z0-9$%'’]+/g;
+const countWords = t => (String(t||"").match(WORD_RE)||[]).length;
+const secondsFor = w => Math.round(w / WORDS_PER_SECOND * 10) / 10;
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const listRe = arr => new RegExp("(?:^|[^A-Za-z'’])(" + arr.slice().sort((a,b)=>b.length-a.length).map(x=>reEsc(x).replace(/ /g,"\\s+")).join("|") + ")(?=$|[^A-Za-z'’])","gi");
+function hits(re, t){
+  const out = []; let m; re.lastIndex = 0;
+  const s = String(t||"");
+  while ((m = re.exec(s))){ out.push(m[1].toLowerCase().replace(/\s+/g," ")); if (m.index === re.lastIndex) re.lastIndex++; }
+  return [...new Set(out)];
+}
+const LISTS = {
+  generic:{label:"Generic quality claims", use:"Fails D2. Flagged for the Stick.", words:["fresh","freshest","delicious","best","quality","high quality","finest","amazing","awesome","incredible","tasty","yummy","mouthwatering","mouth watering","friendly","great food","great service","unbeatable","world class","premium","perfect","ultimate","like no other","something for everyone","top notch","craveable","authentic","one of a kind","second to none"]},
+  buzz:{label:"Buzzwords", use:"Fails C5. Flagged for the Stick.", words:["leverage","utilize","holistic","comprehensive","synergy","synergies","delve","nuanced","innovative","solutions","curated","seamless","best in class","game changer","next level","robust","ecosystem","journey","reimagined","bespoke","elevated experience","elevate your"]},
+  hedge:{label:"Hedges", use:"Fails C5. Flagged for the Stick.", words:["maybe","might","could be","kind of","sort of","probably","hopefully","i think","we think","try to","possibly","somewhat","perhaps","we hope","i guess"]},
+  filler:{label:"Filler", use:"Flagged for the Stick. Cut it in Words mode.", words:["very","really","just","actually","truly","simply","literally","totally","so much","and more","don't miss","don't miss out","dont miss","come check out","check out","we're excited","we are excited","excited to","introducing","be sure to","make sure to","in order to","at this time","each and every","all of the","here at"]},
+  fine:{label:"Fine print", use:"Fails E5. Any asterisk counts too.", words:["must","valid","excludes","exclusions","terms","conditions","limit","limited to","while supplies last","not valid","restrictions apply","restrictions","minimum","one per","expires","excluding","cannot be combined","dine in only","participating"]},
+  internal:{label:"Inside language", use:"Fails E1. Never on a guest asset.", words:["meritage","mhg","rsm","red string","toast","project dawn","pos","crm","sku","kpi"]},
+  cta:{label:"Next action verbs", use:"Counted at the start of a clause for E2, C2 and the one idea check.", words:["book","reserve","order","download","sign up","join","visit","come","stop by","swing by","call","follow","tag","share","try","grab","claim","redeem","shop","register","rsvp","text","scan","click","tap","pick up","bring","hang","print","save","reply","dm","use","head","catch","buy","enroll","apply","vote","enter","subscribe","sign in","log in","show","start","pull up"]},
+  offers:{label:"Offer signals", use:"Dollar amounts, percentages and these words. More than one fails C2.", words:["free","bogo","on us","on the house","half off"]}
+};
+const GENERIC_RE = listRe(LISTS.generic.words);
+const BUZZ_RE = listRe(LISTS.buzz.words);
+const HEDGE_RE = listRe(LISTS.hedge.words);
+const FILLER_RE = listRe(LISTS.filler.words);
+const FINE_RE = listRe(LISTS.fine.words);
+const INTERNAL_RE = listRe(LISTS.internal.words);
+const OFFER_RE = listRe(LISTS.offers.words);
+const CTAS = LISTS.cta.words.slice().sort((a,b)=>b.length-a.length);
 
-const CRAZY = `THE CRAZY ONE is Red String's standalone advisor for conviction. RED+ asks if the work is good. The Crazy One asks if the work is us. It is built on Steve Jobs' 1997 Think Different meeting. It runs before RED+ and has veto power.
-Five lessons: Cut before you speak (focus is a values decision). Marketing is about values (be clear on the one thing people should know, honor people instead of selling specs, the way Nike honors athletes). Values outlast executions. Only we could do this (a competitor should not even be able to attempt it). Survival is not the win.
-Five questions, each needs a direct answer, a vague answer counts as a no: ${FIVEQ.map((q,i)=>(i+1)+". "+q+"?").join(" ")}
-Basics check: product (the plate), message, delivery (the room, the service, the channel). Each is Clear or Broken. Marketing never covers for a broken basic: if the product or delivery is Broken, the verdict is Not Worthy.
-The verdict is binary: Worthy or Not Worthy. If the trade off is empty, the verdict is Not Worthy. A decision with no critic has no conviction. A Not Worthy verdict names the single biggest reason.`;
+function analyze(text, idea){
+  const t = String(text||"").replace(/\r/g,"");
+  const words = countWords(t);
+  const sentences = t.split(/[.!?]+|\n+/).map(s=>s.trim()).filter(s=>countWords(s)>0);
+  const longest = sentences.reduce((m,s)=>Math.max(m,countWords(s)),0);
+  const clauses = t.split(/[.!?,;:\n]+|\s(?:and|then|or)\s/i).map(s=>s.replace(/^[^A-Za-z]+/,"").toLowerCase().trim()).filter(Boolean);
+  const ctas = [];
+  clauses.forEach(c=>{ const v = CTAS.find(x=> c===x || c.startsWith(x+" ")); if (v && !ctas.includes(v)) ctas.push(v); });
+  const offers = [];
+  (t.match(/\$\s?\d+(?:\.\d+)?/g)||[]).forEach(x=>offers.push(x.replace(/\s/g,"")));
+  (t.match(/\b\d+\s?%/g)||[]).forEach(x=>offers.push(x.replace(/\s/g,"")));
+  hits(OFFER_RE, t).forEach(x=>offers.push(x));
+  const we = (t.match(/\b(we|us|our|ours|we're|we've|we'll)\b/gi)||[]).length;
+  const you = (t.match(/\b(you|your|yours|you're|you've|you'll)\b/gi)||[]).length;
+  const letters = t.replace(/[^A-Za-z]/g,"");
+  const mixedCase = letters.length > 3 && /[a-z]/.test(letters) && /[A-Z]/.test(letters);
+  let emoji = [];
+  try{ emoji = t.match(/\p{Extended_Pictographic}/gu) || []; }catch(e){ emoji = []; }
+  const badEmoji = [...new Set(emoji.filter(e=>e!=="🌱"))];
+  const first = sentences[0] || "";
+  return {
+    text:t, words, seconds:secondsFor(words), sentences, longest, ctas, offers:[...new Set(offers)],
+    generic:hits(GENERIC_RE,t), buzz:hits(BUZZ_RE,t), hedge:hits(HEDGE_RE,t), filler:hits(FILLER_RE,t),
+    fine: hits(FINE_RE,t).concat(t.includes("*") ? ["*"] : []), internal:hits(INTERNAL_RE,t),
+    we, you, digits:/\d/.test(t), mixedCase, badEmoji, mb: !!(idea && idea.brand==="Morning Belle"),
+    logisticsFirst: /\$|\d+\s?%|\b(points?|order|menu|price|off|hours|open|closed)\b/i.test(first)
+  };
+}
 
-const STICK = `THE SIMPLE STICK, from Ken Segall. When work came to Jobs overbuilt, he hit it with the simple stick. The stick edits. It never scores. Its only job is to make the work smaller and sharper.
-Four swings: 1. What shouldn't be there? Cut it: words, sections, offers, steps, noise. 2. What needs to stand out more? Elevate it: the one truth gets the most space. 3. What is the busiest reader's first impression? Picture the person with the least time, a GM working 60 hours, a guest ordering at 7am. Would they get it in ten seconds? 4. Is it one idea? If there are two, pick one.
-Rules: the stick only removes and elevates. It never adds new content, new claims, or new offers. If the work needs a second page to explain the first, the first failed. Build for the person who runs it, not the person who approves it.`;
+function checkRows(text, idea){
+  if (!String(text||"").trim()) return `<div class="lcrow"><span class="lctag na">Info</span><span>Add the work to see the app read.</span></div>`;
+  const a = analyze(text, idea);
+  const rows = [];
+  const row = (ok, label, detail) => rows.push(`<div class="lcrow"><span class="lctag ${ok===true?"ok":ok===false?"bad":"na"}">${ok===true?"OK":ok===false?"Flag":"Info"}</span><span><b>${esc(label)}</b> ${esc(detail)}</span></div>`);
+  row(a.seconds <= BUDGET_SECONDS, "Ten second read.", `${a.words} words, about ${a.seconds} seconds.`);
+  row(a.ctas.length === 1, "Next action.", a.ctas.length ? a.ctas.join(", ") : "None found.");
+  row(a.offers.length <= 1, "Offers.", a.offers.length ? a.offers.join(", ") : "None.");
+  row(!a.generic.length, "Generic claims.", a.generic.join(", ") || "None.");
+  row(!(a.buzz.length + a.hedge.length), "Buzzwords and hedges.", a.buzz.concat(a.hedge).join(", ") || "None.");
+  row(!a.fine.length, "Fine print.", a.fine.join(", ") || "None.");
+  row(!a.filler.length, "Filler.", a.filler.join(", ") || "None.");
+  row(a.you + a.we === 0 ? null : a.you >= a.we, "Guest as hero.", `${a.you} you, ${a.we} we.`);
+  row(!a.internal.length, "Inside language.", a.internal.join(", ") || "None.");
+  if (a.mb){
+    row(!a.mixedCase, "Casing.", a.mixedCase ? "Mixed case. Morning Belle guest copy is ALL CAPS or all lowercase." : "Holds the casing rule.");
+    row(!a.badEmoji.length, "Emoji.", a.badEmoji.length ? a.badEmoji.join(" ") + " found. Only 🌱." : "Holds the 🌱 rule.");
+  }
+  return rows.join("");
+}
 
-/* ---------- Helpers ---------- */
-const $ = (s, r=document) => r.querySelector(s);
-const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const uid = () => "i" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-const clamp = n => Math.max(0, Math.min(10, Math.round(Number(n) || 0)));
-const fmtDate = t => t ? new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric"}) : "";
-const scoreOf = (v,k) => (v.override && v.override[k] != null) ? v.override[k] : clamp(v.scores && v.scores[k] && v.scores[k].score);
-const total = v => v ? DIMS.reduce((s,d)=>s+scoreOf(v,d.k),0) : null;
+/* App reads: what the text can answer for itself. Your call always wins. */
+function appRead(id, a, idea){
+  switch(id){
+    case "R2": return a.you + a.we === 0 ? null : {a: a.you >= a.we, why:`${a.you} you and ${a.we} we.`};
+    case "E1": return a.internal.length ? {a:false, why:"Inside language: " + a.internal.join(", ") + "."} : null;
+    case "E2": return a.ctas.length === 1 ? {a:true, why:`One next action: ${a.ctas[0]}.`} : {a:false, why: a.ctas.length ? `${a.ctas.length} next actions: ${a.ctas.join(", ")}.` : "No next action found."};
+    case "E3": return {a: a.seconds <= BUDGET_SECONDS, why:`${a.words} words, about ${a.seconds} seconds.`};
+    case "E5": return {a: !a.fine.length, why: a.fine.length ? "Fine print: " + a.fine.join(", ") + "." : "No fine print found."};
+    case "D2": return {a: !a.generic.length, why: a.generic.length ? "Generic claims: " + a.generic.join(", ") + "." : "No generic claims found."};
+    case "C1": { const w = countWords(idea.oneIdea); return !w ? {a:false, why:"No one idea written in the brief."} : {a: w <= 25, why:`One idea in the brief is ${w} words.`}; }
+    case "C2": return (a.offers.length > 1 || a.ctas.length > 1) ? {a:false, why:`${a.offers.length} offer${a.offers.length===1?"":"s"} and ${a.ctas.length} action${a.ctas.length===1?"":"s"} compete.`} : null;
+    case "C3": return a.digits ? {a:true, why:"Has a concrete number or time."} : null;
+    case "C5": { const h = a.buzz.concat(a.hedge); return {a: !h.length, why: h.length ? "Found: " + h.join(", ") + "." : "No buzzwords or hedges found."}; }
+    case "M1": return a.logisticsFirst ? {a:false, why:"The first line opens with logistics."} : null;
+    default: return null;
+  }
+}
+
+/* ---------- The Crazy One engine ---------- */
+const VAGUE_LIST = ["n/a","na","none","nothing","no","nope","idk","tbd","unsure","not sure","same","everyone","anyone","everybody"];
+const VAGUE_HEDGES = ["maybe","probably","kind of","sort of","i think","we think","hopefully","not sure","tbd","possibly","somewhat","i guess","we'll see"];
+const VAGUE_EXACT = new RegExp("^(" + VAGUE_LIST.map(reEsc).join("|") + "|\\?+|\\.+|-+)$","i");
+const VAGUE_WORDS = new RegExp("\\b(" + VAGUE_HEDGES.map(reEsc).join("|") + ")\\b","i");
+const CRAZY_RULES = [
+  {k:"basics", rule:"Product or delivery is marked Broken.", why:"Marketing never covers for a broken basic. A broken message is noted, not vetoed, because the Stick and RED+ exist to fix it."},
+  {k:"anyone", rule:"A competitor could attempt it, or there is no direct reason why only us.", why:"Only we could do this. A competitor should not even be able to attempt it."},
+  {k:"critic", rule:"No named critic, we are not fine with the critic, or the trade off is empty.", why:"A decision with no critic has no conviction."},
+  {k:"honors", rule:"It honors us instead of a person, names no one, or says nothing about what they are doing.", why:"Honor people the way Nike honors athletes."},
+  {k:"stands", rule:"What we stand for is vague, or would not survive a product change.", why:"Values outlast executions."},
+  {k:"cut", rule:"Nothing was cut.", why:"Cut before you speak. Focus is a values decision."}
+];
+function vague(s, min){
+  const t = String(s||"").trim();
+  if (!t) return true;
+  if (VAGUE_EXACT.test(t)) return true;
+  if (countWords(t) < (min || 3)) return true;
+  return VAGUE_WORDS.test(t);
+}
+const BRAND_SELF = /^\s*(we|us|ourselves|our (restaurant|brand|team|company|business)|the (restaurant|brand|company|business)|morning belle|the blue porch|blue porch|bojangles|red string)\b/i;
+function emptyCrazy(){ return {cut:"", stands:"", survives:null, honorWho:"", honorWhat:"", anyone:null, anyoneWhy:"", critic:"", fine:null, tradeoff:"", basics:{product:null, message:null, delivery:null}, basicsNote:""}; }
+function crazyQ(c){
+  // Status of each of the five questions plus basics.
+  const cutLines = String(c.cut||"").split(/\n+/).map(x=>x.trim()).filter(x=>x && !VAGUE_EXACT.test(x));
+  const q = {};
+  q.cut = !cutLines.length ? {ok:false, msg:"Nothing was cut. Focus is a values decision."} : {ok:true, msg:`${cutLines.length} cut${cutLines.length>1?"s":""}.`};
+  q.stands = vague(c.stands, 4) ? {ok:false, msg:"What we stand for is vague. A vague answer counts as no."}
+    : c.survives === false ? {ok:false, msg:"It would not survive a product change. That is a tactic, not a value."}
+    : c.survives == null ? {ok:false, msg:"Say whether it survives a product change.", pending:true} : {ok:true, msg:"Direct."};
+  q.honors = vague(c.honorWho, 2) ? {ok:false, msg:"Name who we are honoring."}
+    : BRAND_SELF.test(c.honorWho) ? {ok:false, msg:"It honors us. Put a person at the center."}
+    : vague(c.honorWhat, 3) ? {ok:false, msg:"Say what they are doing that deserves it."} : {ok:true, msg:"Direct."};
+  q.anyone = c.anyone === true ? {ok:false, msg:"A competitor could attempt this. It is not only us."}
+    : c.anyone == null ? {ok:false, msg:"Answer whether anyone else could attempt this.", pending:true}
+    : vague(c.anyoneWhy, 4) ? {ok:false, msg:"Say why no one else could attempt it."} : {ok:true, msg:"Only us."};
+  q.critic = vague(c.critic, 2) ? {ok:false, msg:"No named critic. Say who will push back."}
+    : c.fine === false ? {ok:false, msg:"We are not fine with the critic. That means we are not committed."}
+    : c.fine == null ? {ok:false, msg:"Say whether we are fine with that.", pending:true}
+    : vague(c.tradeoff, 3) ? {ok:false, msg:"The trade off line is empty. A decision with no critic has no conviction."} : {ok:true, msg:"Conviction."};
+  const b = c.basics || {};
+  q.basics = b.product === "Broken" ? {ok:false, msg:"The plate is broken. Marketing never covers for a broken basic."}
+    : b.delivery === "Broken" ? {ok:false, msg:"Delivery is broken. Fix the room, the service or the channel first."}
+    : (b.product == null || b.message == null || b.delivery == null) ? {ok:false, msg:"Finish the basics check.", pending:true}
+    : {ok:true, msg: b.message === "Broken" ? "Message is broken. The Stick and RED+ have to fix it." : "All clear."};
+  return q;
+}
+function crazyVerdict(c){
+  if (!c) return {state:"none", reason:"", fails:[]};
+  const touched = ["cut","stands","honorWho","honorWhat","anyoneWhy","critic","tradeoff"].some(k=>String(c[k]||"").trim()) || c.survives!=null || c.anyone!=null || c.fine!=null || Object.values(c.basics||{}).some(v=>v!=null);
+  if (!touched) return {state:"none", reason:"", fails:[]};
+  const q = crazyQ(c);
+  // Priority order for the single biggest reason.
+  const order = CRAZY_RULES.map(r=>r.k);
+  const fails = order.filter(k=>!q[k].ok).map(k=>q[k].msg);
+  return fails.length ? {state:"Not Worthy", reason:fails[0], fails} : {state:"Worthy", reason:"", fails:[]};
+}
+
+/* ---------- The Simple Stick engine ---------- */
+function tokenize(text, mode){
+  const t = String(text||"").replace(/\r/g,"");
+  const re = mode === "words" ? /[^\s]+[ \t]*|\n|[ \t]+/g
+    : mode === "phrases" ? /[^.!?,;:\n]+[.!?,;:]*[ \t]*|[.!?,;:]+[ \t]*|\n|[ \t]+/g
+    : /[^.!?\n]+[.!?]*[ \t]*|[.!?]+[ \t]*|\n|[ \t]+/g;
+  return t.match(re) || [];
+}
+function cleanText(t){
+  return String(t||"").replace(/\r/g,"")
+    .replace(/[ \t]+/g," ")
+    .replace(/ +([.,!?;:])/g,"$1")
+    .replace(/([,;:])(\s*[,;:])+/g,"$1")
+    .replace(/[,;:]+\s*([.!?])/g,"$1")
+    .replace(/([.!?])[ \t]*[,;:]+/g,"$1")
+    .replace(/^[ \t]*[,;:.!?]+[ \t]*/gm,"")
+    .replace(/[ \t]*[,;:][ \t]*$/gm,"")
+    .replace(/[ \t]+$/gm,"")
+    .replace(/\n{3,}/g,"\n\n")
+    .trim();
+}
+function compose(tokens, cuts){
+  let out = "", pend = false;
+  tokens.forEach((tk,k)=>{
+    if (cuts.has(k)){ if (/\s$/.test(tk)) pend = true; return; }
+    if (pend && out && !/\s$/.test(out) && !/^\s/.test(tk)) out += " ";
+    pend = false; out += tk;
+  });
+  return cleanText(out);
+}
+function newSession(i){
+  const src = latest(i) ? "working" : "work";
+  const text = currentText(i) || "";
+  return {src, original:text, base:text, mode:"sentences", tool:"cut", cuts:[], cutLog:[], elev:"", lead:true, persona:"guest", readOk:null, oneOk:null, noCut:false};
+}
+function sessionTokens(s){ return tokenize(s.base, s.mode); }
+function sessionFix(s){
+  const tokens = sessionTokens(s);
+  let text = compose(tokens, new Set(s.cuts));
+  const e = String(s.elev||"").trim();
+  if (s.lead && e){
+    const idx = text.indexOf(e);
+    if (idx > 0) text = cleanText(e + " " + text.slice(0, idx) + text.slice(idx + e.length));
+  }
+  return text;
+}
+function sessionCutList(s){
+  const tokens = sessionTokens(s);
+  return s.cutLog.concat(s.cuts.map(k=>(tokens[k]||"").trim()).filter(Boolean));
+}
+function commitSession(s){
+  const tokens = sessionTokens(s);
+  s.cutLog = sessionCutList(s);
+  s.base = compose(tokens, new Set(s.cuts));
+  s.cuts = [];
+}
+function tokenFlags(tk, mode, seen, mb){
+  const r = [];
+  if (!tk.trim()) return r;
+  if (mb){ let em = []; try{ em = tk.match(/\p{Extended_Pictographic}/gu) || []; }catch(e){} if (em.some(x=>x!=="🌱")) r.push("emoji off brand"); }
+  if (hits(GENERIC_RE, tk).length) r.push("generic claim");
+  if (hits(BUZZ_RE, tk).length) r.push("buzzword");
+  if (hits(HEDGE_RE, tk).length) r.push("hedge");
+  if (hits(FILLER_RE, tk).length) r.push(mode === "words" ? "filler" : "has filler");
+  if (hits(FINE_RE, tk).length || tk.includes("*")) r.push("fine print");
+  if (hits(INTERNAL_RE, tk).length) r.push("inside language");
+  if (mode !== "words" && countWords(tk) > 20) r.push("over 20 words");
+  if (mode === "words" && /^#/.test(tk.trim())) r.push("hashtag");
+  const norm = tk.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  if (norm && countWords(norm) > 1){ if (seen.has(norm)) r.push("repeats"); else seen.add(norm); }
+  return r;
+}
+
+/* ---------- Scoring engine ---------- */
 const latest = idea => idea && idea.versions && idea.versions.length ? idea.versions[idea.versions.length-1] : null;
-const vetoed = i => !!(i.crazy && i.crazy.verdict === "Not Worthy");
-function knotted(t){
-  const s = String(t || "").trim();
-  if (!s) return "";
-  const last = s.slice(-1);
-  if (last === "?" || last === "!" || last === ".") return esc(s.slice(0,-1)) + `<span class="knot">${esc(last)}</span>`;
-  return esc(s) + `<span class="knot">.</span>`;
+const currentText = i => latest(i) ? (i.working || latest(i).text) : i.work;
+function effAnswers(i){
+  const a = analyze(currentText(i), i);
+  const out = {};
+  TESTS.forEach(t=>{
+    const mine = i.tests ? i.tests[t.id] : undefined;
+    if (mine === true || mine === false) out[t.id] = {a:mine, src:"you"};
+    else { const r = appRead(t.id, a, i); out[t.id] = r ? {a:r.a, src:"app", why:r.why} : {a:null, src:"none"}; }
+  });
+  return out;
 }
-function gate(idea){
-  const t = total(latest(idea));
+const dimFromAnswers = (ans, k) => TESTS.filter(t=>t.d===k).reduce((s,t)=>s + (ans[t.id] && ans[t.id].a === true ? 2 : 0), 0);
+function baseScore(v, k){
+  if (v.answers) return dimFromAnswers(v.answers, k);
+  const s = v.scores && v.scores[k]; return Math.max(0, Math.min(10, Math.round(Number(s && s.score) || 0)));
+}
+const scoreOf = (v,k) => (v.override && v.override[k] != null) ? v.override[k] : baseScore(v,k);
+const total = v => v ? DIMS.reduce((s,d)=>s+scoreOf(v,d.k),0) : null;
+const VR = {killTotal:20, killRelevance:4, simplify:6};
+const VERDICT_RULES = [
+  {v:"Ship now", when:`Total of ${PASS} or more.`},
+  {v:"Kill it", when:`Total of ${VR.killTotal} or less, or Relevance at ${VR.killRelevance} or less. Nobody cares, so nothing else matters.`},
+  {v:"Simplify before revising", when:`Clarity Architect or Ease at ${VR.simplify} or less. Make it smaller before you make it better.`},
+  {v:"Revise and rescore", when:"Everything else. Work the priority fixes and answer again."}
+];
+function autoVerdict(v){
+  const t = total(v); const s = k => scoreOf(v,k);
+  if (t >= PASS) return "Ship now";
+  if (t <= VR.killTotal || s("relevance") <= VR.killRelevance) return "Kill it";
+  if (s("clarity") <= VR.simplify || s("ease") <= VR.simplify) return "Simplify before revising";
+  return "Revise and rescore";
+}
+const verdictOf = v => v.answers ? (v.verdictForced || autoVerdict(v)) : (v.verdict || autoVerdict(v));
+function failedTests(v){
+  if (!v || !v.answers) return [];
+  const order = DIMS.slice().sort((a,b)=>scoreOf(v,a.k)-scoreOf(v,b.k)).map(d=>d.k);
+  return TESTS.filter(t=>!(v.answers[t.id] && v.answers[t.id].a === true)).sort((a,b)=>order.indexOf(a.d)-order.indexOf(b.d) || TESTS.indexOf(a)-TESTS.indexOf(b));
+}
+function fixesOf(v){
+  if (!v) return [];
+  if (!v.answers) return (v.fixes||[]).slice(0,3);
+  const f = failedTests(v).slice(0,3).map(t=>t.fix);
+  if (v.vetoOverride && v.crazyReason) f.unshift("Clear The Crazy One veto: " + v.crazyReason);
+  return f.slice(0,3);
+}
+function worksFails(v, k){
+  if (!v.answers){ const s = (v.scores||{})[k] || {}; return {works: s.works ? [s.works] : [], fails: s.fails ? [s.fails] : [], un:[]}; }
+  const ts = TESTS.filter(t=>t.d===k);
+  return {
+    works: ts.filter(t=>v.answers[t.id] && v.answers[t.id].a === true).map(t=>t.pass),
+    fails: ts.filter(t=>v.answers[t.id] && v.answers[t.id].a === false).map(t=>t.fail),
+    un: ts.filter(t=>!v.answers[t.id] || v.answers[t.id].a == null).map(t=>t.fail)
+  };
+}
+function summaryOf(v){
+  if (!v.answers) return v.summary || "";
+  const t = total(v);
+  const sorted = DIMS.slice().sort((a,b)=>scoreOf(v,b.k)-scoreOf(v,a.k));
+  const top = sorted[0], low = sorted[sorted.length-1];
+  const need = Math.max(0, Math.ceil((PASS - t)/2));
+  return `Strongest: ${top.name} ${scoreOf(v,top.k)}. Weakest: ${low.name} ${scoreOf(v,low.k)}. ` + (t >= PASS ? "Clears the bar." : `${need} more yes answer${need===1?"":"s"} to pass.`);
+}
+function checklistRead(i){
+  const v = latest(i);
+  const A = id => !!(v && v.answers && v.answers[id] && v.answers[id].a === true);
+  const s = (v && v.sanity) || i.sanity || {};
+  const oneW = countWords(i.oneIdea);
+  const has = x => !!String(x||"").trim();
+  if (!v || !v.answers) return CHECKS.map((c,k)=>{ const x = v && v.checklistAI && v.checklistAI[k]; return x ? {ok:!!x.ok, why:x.why||""} : null; });
+  return [
+    {ok: A("C1") && A("C2"), why: A("C1") && A("C2") ? "One sentence, one idea." : "Clarity tests C1 or C2 failed."},
+    {ok: has(i.audience) && A("R4"), why: !has(i.audience) ? "No audience in the brief." : A("R4") ? "Audience named and specific." : "Audience is not specific enough (R4)."},
+    {ok: A("E2"), why: A("E2") ? "One next action." : "Zero or several next actions (E2)."},
+    {ok: A("D1"), why: A("D1") ? "Passed the logo cover test." : "Failed the logo cover test (D1)."},
+    {ok: scoreOf(v,"emotion") >= 8, why:`Emotion Engine at ${scoreOf(v,"emotion")}.`},
+    {ok: s.gm === true && has(s.enabler), why: s.gm === true && has(s.enabler) ? "A GM can run it." : "Brand Enabler not confirmed."},
+    {ok: has(i.objective) && has(s.behavior) && has(s.metric), why: has(s.metric) ? (has(s.behavior) ? (has(i.objective) ? "Behavior and metric named." : "No objective in the brief.") : "No behavior named.") : "No metric named."},
+    {ok: oneW > 0 && oneW <= 25 && A("C1"), why: oneW ? `One idea is ${oneW} words.` : "No one idea in the brief."}
+  ];
+}
+function gate(i){
+  const t = total(latest(i));
   const scoreOk = t != null && t >= PASS;
-  const checks = (idea.checklist || []).filter(Boolean).length;
-  return {t, scoreOk, checks, checksOk: checks === CHECKS.length, ready: scoreOk && checks === CHECKS.length};
+  const checks = (i.checklist||[]).filter(Boolean).length;
+  const worthy = crazyVerdict(i.crazy).state === "Worthy";
+  return {t, scoreOk, checks, checksOk: checks === CHECKS.length, worthy, ready: scoreOk && checks === CHECKS.length && worthy};
 }
-function status(idea){
-  if (!latest(idea)) return vetoed(idea) ? {cls:"work", label:"Vetoed"} : {cls:"draft", label:"Draft"};
-  if (idea.approvedAt) return {cls:"approved", label:"Approved"};
-  const g = gate(idea);
+const canScore = i => crazyVerdict(i.crazy).state === "Worthy" || !!i.vetoOverride;
+function status(i){
+  const cv = crazyVerdict(i.crazy).state;
+  if (!latest(i)) return cv === "Not Worthy" && !i.vetoOverride ? {cls:"work", label:"Vetoed"} : cv === "Worthy" ? {cls:"draft", label:"Worthy"} : {cls:"draft", label:"Draft"};
+  if (i.approvedAt) return {cls:"approved", label:"Approved"};
+  const g = gate(i);
   if (g.ready) return {cls:"pass", label:"Ready to approve"};
   if (g.scoreOk) return {cls:"pass", label:"Passing"};
   return {cls:"work", label:"In work"};
 }
 function verdictCls(v){ return v==="Ship now"?"ship":v==="Kill it"?"kill":v==="Simplify before revising"?"simp":"rev"; }
-const currentText = i => latest(i) ? (i.working || latest(i).text) : i.work;
+function knotted(t){
+  const s = String(t || "").trim(); if (!s) return "";
+  const last = s.slice(-1);
+  if (last === "?" || last === "!" || last === ".") return esc(s.slice(0,-1)) + `<span class="knot">${esc(last)}</span>`;
+  return esc(s) + `<span class="knot">.</span>`;
+}
 
-/* ---------- Examples (built from Morning Belle programs; scores are illustrations) ---------- */
+/* ---------- Examples (built from Morning Belle work; scores are illustrations) ---------- */
+function answersFrom(str){
+  const bits = str.replace(/\s/g,"").split("");
+  const o = {}; TESTS.forEach((t,n)=>{ o[t.id] = {a: bits[n]==="Y", src:"you"}; }); return o;
+}
+function testsFrom(str){ const o = {}; const bits = str.replace(/\s/g,"").split(""); TESTS.forEach((t,n)=>{ if (bits[n]==="Y") o[t.id]=true; else if (bits[n]==="N") o[t.id]=false; }); return o; }
+function stickResult(at, src, before, cut, elevate, persona, readOk, oneIdea, oneOk, fix){
+  const w = countWords(fix);
+  return {at, src, before:countWords(before), after:w, cut, elevate, tenSecond:`${PERSONAS[persona]}: ${w} words, about ${secondsFor(w)} seconds. ${readOk ? "Got it in ten seconds." : "Did not get it in ten seconds."}`, oneIdea:`${oneIdea} ${oneOk ? "One idea confirmed." : "More than one idea."}`, fix};
+}
 function examples(){
   const day = 864e5, now = Date.now();
-  const sc = arr => Object.fromEntries(DIMS.map((d,n)=>[d.k, {score:arr[n][0], works:arr[n][1], fails:arr[n][2]}]));
-  const ai = bools => bools.map(ok=>({ok, why: ok ? "Holds up in this version." : "Not there yet in this version."}));
+  const ommOriginal = "OWN MORE MORNINGS. MORNING BELLE REWARDS IS HERE. EARN 1 POINT FOR EVERY $1. HIT 25, 50, 100 AND 250 POINTS TO UNLOCK REWARDS. DON'T MISS OUT, SIGN UP TODAY AND GET 25 POINTS. 🌱";
+  const ommV1 = "OWN MORE MORNINGS. EARN 1 POINT FOR EVERY $1. SIGN UP TODAY AND GET 25 POINTS. 🌱";
+  const ommV2 = "OWN MORE MORNINGS. YOUR POINTS CAME WITH YOU, AND THEY NEVER EXPIRE. EVERY MORNING YOU'VE SPENT WITH US STILL COUNTS. SCAN YOUR REWARDS AT THE REGISTER. MORNINGS ARE HARD. THIS ONE'S YOURS. 🌱";
+  const ommSanity = {culture:"Being remembered is the strongest hospitality feeling there is.", share:true, enabler:"One register line: your points came with you.", gm:true, behavior:"Members visit one more time a month.", metric:"Visits per member per month in Toast, 60 days before and after."};
+  const regWork = "the best marketing at morning belle has always come from our regulars. we just decided to make it official. the regulars is our ambassador program for campus and community creators who already make morning belle part of their week. one hosted visit, a fit conversation, then monthly brunch credit in morning belle rewards points to bring their people. no cash. no scripts. 🌱";
+  const regSanity = {culture:"People trust friends over ads, and creators want to belong to something real.", share:true, enabler:"GM hosts the first visit, but there is no host guide yet.", gm:false, behavior:"Ambassadors bring new guests in every month.", metric:""};
+  const jbcOriginal = "the jingle belle calendar. a downloadable december advent calendar from morning belle. 24 days of brunch recipes, coloring pages, playlists, and holiday deals. download it, print it, hang it on your fridge, and come see us all month long. 🌱";
+  const jbcFix = "the jingle belle calendar. 24 days of brunch recipes. hang it on your fridge and come see us all month long. 🌱";
   return [
   {
     id:"ex-omm", example:true, title:"Own More Mornings", brand:"Morning Belle", type:"Campaign concept",
     objective:"Grow visit frequency from existing guests during the Rewards relaunch, with signups along the way.",
-    audience:"Current Morning Belle guests, weekday regulars and weekend makers, who already carry a points balance.",
+    audience:"Current Morning Belle guests who already carry a points balance.",
     oneIdea:"Mornings are hard, and Morning Belle Rewards gives regulars more of them on their terms.",
-    work:"OWN MORE MORNINGS. MORNING BELLE REWARDS IS HERE. EARN 1 POINT FOR EVERY $1. HIT 25, 50, 100 AND 250 POINTS TO UNLOCK REWARDS. SIGN UP TODAY AND GET 25 POINTS. 🌱",
-    questions:[
-      {q:"What should an existing guest do differently in the first 30 days?", why:"Data Hacker needs one behavior.", a:"Come back one more time a month than they do now."},
-      {q:"Why would a regular care about this relaunch at all?", why:"Relevance hinges on it.", a:"Their balance carried over. They did not lose anything."},
-      {q:"Could another brunch spot run this exact line?", why:"Distinction is the risk.", a:"The line, yes. The carryover and the regulars story, no."}
-    ],
-    crazy:{at:now-4*day, verdict:"Worthy", cut:"The tier math and the system language. Toast is not the story.", stands:"Morning Belle honors regulars. That outlasts any points program.", honors:"Regulars who already gave us their mornings. Their history came with them.", anyone:"A competitor could copy points. They cannot copy a guest's balance and history with us.", critic:"Deal hunters looking for a discount will find nothing here. Fine.", tradeoff:"We give up the discount headline to lead with recognition.", basics:{product:"Clear", message:"Clear", delivery:"Clear", note:"Staff need one line at the register to point regulars to their carried balance."}, reason:"", next:"Hit it with the Simple Stick, then score."},
-    stick:null,
-    working:"", checklist:CHECKS.map(()=>true), approvedAt: now-day, createdAt: now-9*day, updatedAt: now-day,
+    work: ommV1,
+    crazy:{cut:"The tier ladder\nToast system language\nThe discount headline", stands:"Morning Belle honors regulars, current, future and past.", survives:true, honorWho:"Regulars who already gave us their mornings", honorWhat:"Coming back week after week. Their points and history came with them.", anyone:false, anyoneWhy:"They can copy points. They cannot copy a guest's balance and history with us.", critic:"Deal hunters looking for a discount", fine:true, tradeoff:"We give up the discount headline to lead with recognition.", basics:{product:"Clear", message:"Clear", delivery:"Clear"}, basicsNote:""},
+    vetoOverride:false,
+    stick: stickResult(now-8*day, "work", ommOriginal, ["MORNING BELLE REWARDS IS HERE.","HIT 25, 50, 100 AND 250 POINTS TO UNLOCK REWARDS.","DON'T MISS OUT,"], "OWN MORE MORNINGS.", "guest", true, "Mornings are hard, and Rewards gives regulars more of them.", true, ommV1),
+    stickSession:null, tests: testsFrom("YYYYY YYYYY YYYNY YYYNY YYYYY"), sanity: clone(ommSanity), notes:{}, fixDone:{},
+    working: ommV2, checklist: CHECKS.map(()=>true), approvedAt: now-day, createdAt: now-9*day, updatedAt: now-day,
     versions:[
-      {n:1, at:now-8*day, text:"OWN MORE MORNINGS. MORNING BELLE REWARDS IS HERE. EARN 1 POINT FOR EVERY $1. HIT 25, 50, 100 AND 250 POINTS TO UNLOCK REWARDS. SIGN UP TODAY AND GET 25 POINTS. 🌱",
-        scores:sc([[9,"Mornings are hard is a truth every guest lives.","The proof talks about the program, not the guest."],[9,"Earn and unlock is instant.","Four tiers in one post slows the read."],[6,"Own More Mornings has attitude.","Any rewards program could say the rest."],[8,"One headline, one promise.","The body explains mechanics the headline already sold."],[9,"Gives the guest control of their morning.","Nothing in the body pays off the emotion."]]),
-        override:{}, sanity:{culture:"Everyone fights their mornings. Owning one is a real want.", enabler:"Register line needed so staff can explain the carryover.", data:"Visits per member per month in Toast, 60 days pre and post."},
-        verdict:"Revise and rescore", summary:"Passes on the headline, but the body is about Toast mechanics instead of the regular.", oneIdea:"Morning Belle Rewards gives you more mornings on your terms",
-        fixes:["Lead with recognition: their points and history came with them.","Cut the tier ladder out of the guest post.","Give the distinction to the regular, not the program."], checklistAI:ai([true,true,true,false,true,true,true,true])},
-      {n:2, at:now-2*day, text:"OWN MORE MORNINGS. YOUR POINTS CAME WITH YOU, AND THEY NEVER EXPIRE. EVERY MORNING YOU'VE SPENT WITH US STILL COUNTS. $1 IS 1 POINT. MORNINGS ARE HARD. THIS ONE'S YOURS. 🌱",
-        scores:sc([[9,"Speaks straight to the regular's history.","Nothing major."],[9,"Points carried, points last, keep coming.","Sign up path for new guests needs its own post."],[8,"Carryover and history are ours alone.","Visual still needs a signature regulars frame."],[9,"Reads in one breath.","None."],[9,"The guest is the main character.","Could name the moment more vividly."]]),
-        override:{}, sanity:{culture:"Being remembered is the strongest hospitality feeling there is.", enabler:"One register line: your points came with you.", data:"Visits per member per month, plus balance redemption rate."},
-        verdict:"Ship now", summary:"Recognition replaced mechanics and the regular became the hero.", oneIdea:"Your mornings with us still count, so own more of them",
-        fixes:["Build a separate signup post for new guests.","Create one regulars visual frame for the series."], checklistAI:ai([true,true,true,true,true,true,true,true])}
+      {n:1, at:now-8*day, text:ommV1, answers:answersFrom("YNYYY YYYYY NYYNY YYYNY YYNYY"), override:{}, verdictForced:null, sanity:clone(ommSanity), notes:{}, crazyState:"Worthy", vetoOverride:false},
+      {n:2, at:now-2*day, text:ommV2, answers:answersFrom("YYYYY YYYYY YYYNY YYYNY YYYYY"), override:{}, verdictForced:null, sanity:clone(ommSanity), notes:{distinction:{works:"",fails:"Needs one signature regulars visual before it is a 10."}}, crazyState:"Worthy", vetoOverride:false}
     ]
   },
   {
     id:"ex-reg", example:true, title:"The Regulars", brand:"Morning Belle", type:"Program",
-    objective:"Turn real regulars with an audience into an ongoing source of new guests.",
+    objective:"Turn real regulars with an audience into a steady source of new guests.",
     audience:"Campus and community creators in West Michigan who already treat Morning Belle as part of their week.",
     oneIdea:"The best marketing at Morning Belle has always come from our regulars.",
-    work:"the best marketing at morning belle has always come from our regulars. we just decided to make it official. the regulars is our ambassador program for campus and community creators who already make morning belle part of their week. one hosted visit, a fit conversation, then monthly brunch credit in morning belle rewards points to bring their people. no cash. no scripts. 🌱",
-    questions:[
-      {q:"What does a successful ambassador month look like in numbers?", why:"Data Hacker is thin.", a:""},
-      {q:"Who at the store hosts the first visit?", why:"Brand Enabler check.", a:"GM hosts. Caitie owns the relationship."}
-    ],
-    crazy:{at:now-3*day, verdict:"Worthy", cut:"Cash, scripts, follower count as the gate.", stands:"Regulars are the brand. Moments over transactions.", honors:"People who already bring their friends to brunch, now with a name.", anyone:"Not without our regulars and our rewards currency.", critic:"Creators who want cash deals. We are fine losing them.", tradeoff:"Smaller reach for real loyalty.", basics:{product:"Clear", message:"Clear", delivery:"Clear", note:""}, reason:"", next:"Score it."},
-    stick:null,
-    working:"", checklist:[true,true,true,true,true,false,false,true], approvedAt:null, createdAt: now-7*day, updatedAt: now-3*day,
+    work: regWork,
+    crazy:{cut:"Cash payments\nScripts\nFollower count as the main gate", stands:"The best marketing at Morning Belle has always come from our regulars.", survives:true, honorWho:"Regulars with an audience", honorWhat:"Already bringing their people to brunch every week.", anyone:false, anyoneWhy:"It runs on our regulars and is paid in our own Rewards points.", critic:"Creators who want cash deals", fine:true, tradeoff:"Smaller reach in exchange for real loyalty.", basics:{product:"Clear", message:"Clear", delivery:"Clear"}, basicsNote:""},
+    vetoOverride:false, stick:null, stickSession:null,
+    tests: testsFrom("YYYYY YNYYY YYYYN YYYNY YYYYN"), sanity: clone(regSanity), notes:{}, fixDone:{},
+    working: regWork, checklist:[true,true,true,true,true,false,false,true], approvedAt:null, createdAt: now-7*day, updatedAt: now-3*day,
     versions:[
-      {n:1, at:now-3*day, text:"the best marketing at morning belle has always come from our regulars. we just decided to make it official. the regulars is our ambassador program for campus and community creators who already make morning belle part of their week. one hosted visit, a fit conversation, then monthly brunch credit in morning belle rewards points to bring their people. no cash. no scripts. 🌱",
-        scores:sc([[9,"Built on how guests actually find brunch spots.","Campus and community tracks need different hooks."],[8,"Visit, conversation, credit. Simple path.","What an ambassador owes each month is unclear."],[9,"Paid in points to bring people is ours.","None."],[8,"The opening line carries the whole idea.","Second sentence repeats the first."],[8,"Gives regulars a role and a title.","Could show one real regular's moment."]]),
-        override:{}, sanity:{culture:"People trust friends over ads, and creators want to be part of something real.", enabler:"Needs a one page host guide for the GM on the hosted visit.", data:"Tracked visits and new Rewards signups per ambassador per month."},
-        verdict:"Ship now", summary:"Distinct and true to the brand. Needs a measurable monthly ask and a GM host guide.", oneIdea:"Our regulars were always our best marketing, now it is official",
-        fixes:["Name the monthly metric each ambassador is measured on.","Write a one page GM host guide for the first visit."], checklistAI:ai([true,true,true,true,true,false,false,true])}
+      {n:1, at:now-3*day, text:regWork, answers:answersFrom("YYYYY YNYYY YYYYN YYYNY YYYYN"), override:{}, verdictForced:null, sanity:clone(regSanity), notes:{}, crazyState:"Worthy", vetoOverride:false}
     ]
   },
   {
@@ -455,22 +940,12 @@ function examples(){
     objective:"Stay top of mind through December without joining the holiday discount noise.",
     audience:"Families and friend groups who already brunch with us.",
     oneIdea:"",
-    work:"the jingle belle calendar. a downloadable december advent calendar from morning belle. 24 days of brunch recipes, coloring pages, playlists, and holiday deals. download it, print it, hang it on your fridge, and come see us all month long. 🌱",
-    questions:[
-      {q:"Which single behavior should the calendar drive in December?", why:"Four tactics, no behavior.", a:""},
-      {q:"Whose moment does each door celebrate?", why:"Guest must be the main character.", a:""},
-      {q:"What do the holiday deals do to the rewards are earned rule?", why:"Brand guardrail conflict.", a:""}
-    ],
-    crazy:{at:now-day, verdict:"Not Worthy", cut:"Nothing yet. It adds four content types and deals.", stands:"Unclear. It reads as December content, not a belief.", honors:"No one. The restaurant is the subject on every door.", anyone:"Any brand with a designer could ship an advent calendar.", critic:"No one would criticize it, which is the problem.", tradeoff:"", basics:{product:"Clear", message:"Broken", delivery:"Clear", note:"The message competes with the holiday BUY noise it wanted to avoid."}, reason:"It joins the December deal noise and honors no one. The trade off line is empty.", next:"Back to Strategic Core: whose moment is behind each door?"},
-    stick:{at:now-day, target:"work", cut:["coloring pages","playlists","holiday deals","download it, print it"], elevate:"come see us all month long", tenSecond:"A guest scrolling at 7am sees a printable and moves on. Not a ten second read.", oneIdea:"A reason to come back to Morning Belle every December morning.", fix:"the jingle belle calendar. 24 days of december brunch. hang it on your fridge and come see us all month long. 🌱"},
-    working:"", checklist:CHECKS.map(()=>false), approvedAt:null, createdAt: now-2*day, updatedAt: now-day,
-    versions:[
-      {n:1, at:now-day, text:"the jingle belle calendar. a downloadable december advent calendar from morning belle. 24 days of brunch recipes, coloring pages, playlists, and holiday deals. download it, print it, hang it on your fridge, and come see us all month long. 🌱",
-        scores:sc([[7,"December rituals are real for families.","Deals pull it into the BUY noise."],[6,"Advent calendar is a known format.","Four content types and three actions."],[5,"The name is ours.","The idea is anyone's."],[6,"Calendar is a clear object.","Nobody can say what it is for in one line."],[7,"Fridge presence is a warm idea.","No role for the guest beyond downloading."]]),
-        override:{}, sanity:{culture:"Families love countdown rituals in December.", enabler:"24 pieces of content is heavy for a small team in peak season.", data:"No behavior named. Downloads would be a vanity metric."},
-        verdict:"Simplify before revising", summary:"A nice object with no single idea, and it slides into the holiday deal noise.", oneIdea:"A December advent calendar from Morning Belle",
-        fixes:["Pick one behavior, like one December visit per week.","Put a regular's moment behind each door instead of content.","Cut the deals to protect rewards are earned."], checklistAI:ai([false,true,false,false,true,false,false,false])}
-    ]
+    work: jbcFix,
+    crazy:{cut:"", stands:"December content", survives:false, honorWho:"Morning Belle", honorWhat:"", anyone:true, anyoneWhy:"Any brand with a designer could ship an advent calendar.", critic:"", fine:null, tradeoff:"", basics:{product:"Clear", message:"Broken", delivery:"Clear"}, basicsNote:"The message competes with the holiday BUY noise it set out to avoid."},
+    vetoOverride:false,
+    stick: stickResult(now-day, "work", jbcOriginal, ["a downloadable december advent calendar from morning belle.","coloring pages,","playlists,","and holiday deals.","download it,","print it,"], "come see us all month long.", "guest", false, "No one idea in the brief.", false, jbcFix),
+    stickSession:null, tests:{}, sanity:{culture:"Families love countdown rituals in December.", share:null, enabler:"", gm:null, behavior:"", metric:""}, notes:{}, fixDone:{},
+    working:"", checklist:CHECKS.map(()=>false), approvedAt:null, createdAt: now-2*day, updatedAt: now-day, versions:[]
   }];
 }
 
@@ -481,286 +956,123 @@ const Store = {
     try{
       if (!window.claude || !window.claude.use) return;
       const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
-      if (db && user){
-        const id = await user.id();
-        if (id){ this.col = db.collection("data/users/" + id); this.mode = "db"; }
-      }
+      if (db && user){ const id = await user.id(); if (id){ this.col = db.collection("data/users/" + id); this.mode = "db"; } }
     }catch(e){ this.mode = "local"; }
   },
   async loadAll(){
     if (this.mode === "db"){
-      try{
-        const snap = await this.col.get();
-        return snap.docs.filter(d=>d.exists).map(d=>JSON.parse(JSON.stringify(d.data())));
-      }catch(e){ this.mode = "local"; }
+      try{ const snap = await this.col.get(); return snap.docs.filter(d=>d.exists).map(d=>clone(d.data())); }
+      catch(e){ this.mode = "local"; }
     }
     try{ return JSON.parse(localStorage.getItem("rsm-ideas") || "[]"); }catch(e){ return []; }
   },
   save(idea){
-    const copy = JSON.parse(JSON.stringify(idea));
-    delete copy.example;
+    const copy = clone(idea); delete copy.example;
     this.q = this.q.then(async ()=>{
       if (this.mode === "db"){
         try{ await this.col.doc(copy.id).set(copy); return; }
         catch(e){ if (e && e.code === "quota_exceeded") showError("Storage is full. Delete an old idea to keep saving."); else this.mode = "local"; }
       }
-      try{
-        const all = JSON.parse(localStorage.getItem("rsm-ideas") || "[]").filter(x=>x.id!==copy.id);
-        all.push(copy); localStorage.setItem("rsm-ideas", JSON.stringify(all));
-      }catch(e){}
+      try{ const all = JSON.parse(localStorage.getItem("rsm-ideas") || "[]").filter(x=>x.id!==copy.id); all.push(copy); localStorage.setItem("rsm-ideas", JSON.stringify(all)); }catch(e){}
     });
     return this.q;
   },
   remove(id){
     this.q = this.q.then(async ()=>{
       if (this.mode === "db"){ try{ await this.col.doc(id).delete(); return; }catch(e){} }
-      try{
-        const all = JSON.parse(localStorage.getItem("rsm-ideas") || "[]").filter(x=>x.id!==id);
-        localStorage.setItem("rsm-ideas", JSON.stringify(all));
-      }catch(e){}
+      try{ const all = JSON.parse(localStorage.getItem("rsm-ideas") || "[]").filter(x=>x.id!==id); localStorage.setItem("rsm-ideas", JSON.stringify(all)); }catch(e){}
     });
     return this.q;
   }
 };
 
-/* ---------- Claude ---------- */
-let sampleFn;
-async function getSample(){
-  if (sampleFn) return sampleFn;
-  if (!window.claude || !window.claude.use) return null;
-  sampleFn = await window.claude.use("sample");
-  return sampleFn;
-}
-function parseJSON(t){
-  const a = t.indexOf("{"), b = t.lastIndexOf("}");
-  if (a < 0 || b < a) throw {message:"Claude sent back an answer the app could not read. Try again."};
-  return JSON.parse(t.slice(a, b+1));
-}
-async function ask(prompt, tier, json){
-  const s = await getSample();
-  if (!s) throw {message:"Claude is not available in this view. Open the app on claude.ai while signed in."};
-  let r;
-  try{ r = await s(prompt, {modelTier: tier || "default"}); }
-  catch(e){
-    if (e && e.code === "rate_limited") throw {message:"Claude is busy. Wait a minute and try again."};
-    if (e && e.code === "not_granted") throw {message:"Claude access was not granted for this page. Allow it when prompted, then try again."};
-    throw {message:(e && e.message) || "Claude could not finish. Try again."};
+function normalize(x){
+  x.versions = Array.isArray(x.versions) ? x.versions : [];
+  x.tests = x.tests && typeof x.tests === "object" ? x.tests : {};
+  x.sanity = Object.assign({culture:"", share:null, enabler:"", gm:null, behavior:"", metric:""}, x.sanity || {});
+  x.notes = x.notes || {}; x.fixDone = x.fixDone || {};
+  x.checklist = (Array.isArray(x.checklist) && x.checklist.length === CHECKS.length) ? x.checklist : CHECKS.map(()=>false);
+  // Migrate the earlier Claude era Crazy One shape.
+  if (x.crazy && x.crazy.honorWho === undefined){
+    const c = x.crazy, b = c.basics || {};
+    x.crazy = Object.assign(emptyCrazy(), {cut:c.cut||"", stands:c.stands||"", honorWho:c.honors||"", anyoneWhy:c.anyone||"", critic:c.critic||"", tradeoff:c.tradeoff||"",
+      basics:{product:b.product||null, message:b.message||null, delivery:b.delivery||null}, basicsNote:b.note||""});
   }
-  return json ? parseJSON(r.text || "") : (r.text || "");
+  x.crazy = Object.assign(emptyCrazy(), x.crazy || {});
+  x.crazy.basics = Object.assign({product:null, message:null, delivery:null}, x.crazy.basics || {});
+  ["title","brand","type","objective","audience","oneIdea","work","working"].forEach(k=>{ if (x[k] == null) x[k] = ""; });
+  if (!x.brand) x.brand = "Morning Belle";
+  if (!x.type) x.type = "Campaign concept";
+  return x;
 }
 
 /* ---------- App state ---------- */
 let ideas = [];
 let currentId = null;
 let tab = "brief";
-let busy = null;
 let errorMsg = "";
-let revision = {};
-let coach = {};
+let notice = "";
 let confirmDelete = false;
-let stickOpen = {};
+let confirmScore = false;
+let view = "idea";
+let rbTarget = "";
 
 const cur = () => ideas.find(i=>i.id===currentId) || null;
-
 function newIdea(){
-  return {id:uid(), title:"", brand:"Morning Belle", type:"Campaign concept", objective:"", audience:"", oneIdea:"", work:"",
-    questions:[], crazy:null, stick:null, working:"", checklist:CHECKS.map(()=>false), versions:[], approvedAt:null, createdAt:Date.now(), updatedAt:Date.now()};
+  return normalize({id:uid(), title:"", brand:"Morning Belle", type:"Campaign concept", objective:"", audience:"", oneIdea:"", work:"",
+    crazy:emptyCrazy(), vetoOverride:false, stick:null, stickSession:null, tests:{}, sanity:{}, notes:{}, fixDone:{},
+    working:"", checklist:CHECKS.map(()=>false), versions:[], approvedAt:null, createdAt:Date.now(), updatedAt:Date.now()});
 }
-function touch(idea){ idea.updatedAt = Date.now(); idea.example = false; Store.save(idea); renderLib(); }
+function touch(i){ i.updatedAt = Date.now(); i.example = false; Store.save(i); renderLib(); }
 let saveTimer;
-function touchSoon(idea){ clearTimeout(saveTimer); saveTimer = setTimeout(()=>touch(idea), 600); }
+function touchSoon(i){ clearTimeout(saveTimer); saveTimer = setTimeout(()=>touch(i), 500); }
 function showError(m){ errorMsg = m; render(); }
-function syncEditors(i){
-  const w = $("#working"); if (w) i.working = w.value;
-  const f = $("#f-work"); if (f) i.work = f.value;
+
+/* ---------- Actions ---------- */
+function ensureSession(i){
+  const text = currentText(i) || "";
+  const s = i.stickSession;
+  if (!s) { i.stickSession = newSession(i); return; }
+  const clean = s.base === s.original && !s.cuts.length && !s.cutLog.length;
+  if (s.original !== text && clean) i.stickSession = newSession(i);
 }
-
-/* ---------- Prompts ---------- */
-function briefText(i){
-  return `Title: ${i.title || "untitled"}
-Brand: ${i.brand}
-Asset type: ${i.type}
-Objective: ${i.objective || "not given"}
-Audience: ${i.audience || "not given"}
-One idea as Mike states it: ${i.oneIdea || "not given"}`;
+function applyStick(i){
+  const s = i.stickSession; if (!s) return;
+  const fix = sessionFix(s);
+  if (!fix.trim()){ showError("The fix is empty. Undo some cuts before you apply it."); return; }
+  const w = countWords(fix);
+  i.stick = {at:Date.now(), src:s.src, before:countWords(s.original), after:w, cut:sessionCutList(s), elevate:String(s.elev||"").trim(),
+    tenSecond:`${PERSONAS[s.persona]}: ${w} words, about ${secondsFor(w)} seconds. ${s.readOk===true ? "Got it in ten seconds." : s.readOk===false ? "Did not get it in ten seconds." : "Cold read not confirmed."}`,
+    oneIdea:`${i.oneIdea ? i.oneIdea.trim() : "No one idea in the brief."} ${s.oneOk===true ? "One idea confirmed." : s.oneOk===false ? "More than one idea." : "Not confirmed."}`,
+    fix};
+  if (s.src === "working" && latest(i)) i.working = fix; else i.work = fix;
+  i.stickSession = null;
+  notice = "The fix is in. Next, answer the questions.";
+  touch(i); tab = "questions"; render(); window.scrollTo({top:0});
 }
-function qaText(i){
-  const qa = (i.questions||[]).filter(q=>q.a && q.a.trim());
-  return qa.length ? qa.map((q,n)=>`Q${n+1}: ${q.q}\nA: ${q.a}`).join("\n") : "No answers given.";
-}
-
-async function genQuestions(){
-  const i = cur(); if (!i) return; syncEditors(i);
-  run("questions", async ()=>{
-    const out = await ask(`${DOCTRINE}
-
-An idea has been submitted for RED+ review.
-${briefText(i)}
-The work:
-${i.work || "not given"}
-
-Ask the 4 or 5 questions whose answers would most change the RED+ score. Target what is missing: the human truth, the exact behavior change and the metric, why only this brand could do it, what the guest does next, and whether a GM can execute it on a busy shift. Skip anything already answered above. Each question under 20 words.
-Return JSON only: {"questions":[{"q":"question","why":"reason it matters, under 10 words"}]}`, "default", true);
-    const qs = Array.isArray(out.questions) ? out.questions.slice(0,6) : [];
-    if (!qs.length) throw {message:"No questions came back. Try again."};
-    const old = i.questions || [];
-    i.questions = qs.map(q=>({q:String(q.q||""), why:String(q.why||""), a:(old.find(o=>o.q===q.q)||{}).a || ""}));
-    touch(i); tab = "questions";
-  });
-}
-
-async function runCrazy(){
-  const i = cur(); if (!i) return; syncEditors(i);
-  const body = currentText(i);
-  if (!(body||"").trim()){ tab="brief"; showError("Add the work itself in the Brief first."); return; }
-  tab = "crazy";
-  run("crazy", async ()=>{
-    const out = await ask(`${DOCTRINE}
-
-${CRAZY}
-
-Run The Crazy One on this work.
-${briefText(i)}
-Answers Mike gave:
-${qaText(i)}
-
-THE WORK:
-${body}
-
-Answer every question directly. Return JSON only:
-{"cut":"what we are cutting so this can matter","stands":"what we stand for that survives any product change","honors":"who we honor and what they do that deserves it","anyone":"could anyone else even attempt this, answered directly","critic":"who will criticize this and whether we are fine with that","tradeoff":"the trade off we accept, or empty string if there is none","basics":{"product":"Clear or Broken","message":"Clear or Broken","delivery":"Clear or Broken","note":"one sentence, empty if all clear"},"verdict":"Worthy or Not Worthy","reason":"if Not Worthy, the single biggest reason in one sentence, else empty","next":"one sentence on the next move"}`, "complex", true);
-    const b = out.basics || {};
-    const norm = x => String(x||"").toLowerCase().startsWith("broken") ? "Broken" : "Clear";
-    const c = {at:Date.now(), cut:String(out.cut||""), stands:String(out.stands||""), honors:String(out.honors||""), anyone:String(out.anyone||""), critic:String(out.critic||""), tradeoff:String(out.tradeoff||"").trim(),
-      basics:{product:norm(b.product), message:norm(b.message), delivery:norm(b.delivery), note:String(b.note||"")},
-      verdict: out.verdict === "Worthy" ? "Worthy" : "Not Worthy", reason:String(out.reason||""), next:String(out.next||"")};
-    if (!c.tradeoff && c.verdict === "Worthy"){ c.verdict = "Not Worthy"; c.reason = c.reason || "The trade off line is empty. A decision with no critic has no conviction."; }
-    if ((c.basics.product === "Broken" || c.basics.delivery === "Broken") && c.verdict === "Worthy"){ c.verdict = "Not Worthy"; c.reason = c.reason || "A basic is broken. Marketing never covers for a broken plate or delivery."; }
-    i.crazy = c;
-    touch(i);
-  });
-}
-
-async function runStick(){
-  const i = cur(); if (!i) return; syncEditors(i);
-  const body = currentText(i);
-  if (!(body||"").trim()){ tab="brief"; showError("Add the work itself in the Brief first."); return; }
-  const target = latest(i) ? "working" : "work";
-  run("stick", async ()=>{
-    const out = await ask(`${DOCTRINE}
-
-${STICK}
-
-Hit this work with the simple stick.
-${briefText(i)}
-
-THE WORK:
-${body}
-
-Return JSON only:
-{"cut":["each thing to cut, quoted or named briefly"],"elevate":"the one thing that needs to stand out more","tenSecond":"who the busiest reader is and whether they get it in ten seconds, one or two sentences","oneIdea":"the one idea in one sentence; if there were two, name the one you kept","fix":"the full work after cutting and elevating only, same format and casing as the original, ready to use. Never add new content."}`, "default", true);
-    i.stick = {at:Date.now(), target, cut:(Array.isArray(out.cut)?out.cut:[]).slice(0,8).map(String), elevate:String(out.elevate||""), tenSecond:String(out.tenSecond||""), oneIdea:String(out.oneIdea||""), fix:String(out.fix||"")};
-    stickOpen[i.id] = true;
-    touch(i);
-  });
-}
-
-async function scoreIt(text, force){
-  const i = cur(); if (!i) return; syncEditors(i);
-  if (vetoed(i) && !force){ tab = "crazy"; showError("The Crazy One vetoed this. Fix the reason and run it again, or override the veto."); return; }
-  const body = (text != null ? text : currentText(i)) || "";
-  if (!body.trim()){ tab="brief"; showError("Add the work itself in the Brief before scoring."); return; }
-  run("score", async ()=>{
-    const prev = latest(i);
-    const n = (i.versions||[]).length + 1;
-    const prevNote = prev ? `This is version ${n}. Version ${prev.n} scored ${total(prev)} of 50 with these priority fixes: ${(prev.fixes||[]).join(" | ")}. Score this version on its own merits. Do not reward change for its own sake.` : "This is version 1.";
-    const crazyNote = i.crazy ? `The Crazy One verdict: ${i.crazy.verdict}. Stands for: ${i.crazy.stands}. Honors: ${i.crazy.honors}.` : "";
-    const out = await ask(`${DOCTRINE}
-
-Run a full RED+ review.
-${briefText(i)}
-Answers Mike gave to review questions:
-${qaText(i)}
-${crazyNote}
-${prevNote}
-
-THE WORK BEING SCORED:
-${body}
-
-Return JSON only, in exactly this shape:
-{"oneIdea":"the single sentence idea as you read it","summary":"one sentence on why it scored this way","scores":{"relevance":{"score":0,"works":"one sentence","fails":"one sentence"},"ease":{"score":0,"works":"","fails":""},"distinction":{"score":0,"works":"","fails":""},"clarity":{"score":0,"works":"","fails":""},"emotion":{"score":0,"works":"","fails":""}},"sanity":{"culture":"one sentence","enabler":"one sentence","data":"one sentence naming the behavior and the metric"},"verdict":"Ship now or Revise and rescore or Simplify before revising or Kill it","fixes":["the two or three changes with the biggest expected impact, one sentence each, most important first"],"checklist":[{"ok":true,"why":"under 15 words"}]}
-The checklist array must have exactly 8 items in the order given. Only choose Ship now if the total is 40 or more.`, "complex", true);
-    const v = {n, text: body, at: Date.now(), override:{}, scores:{}, sanity:{}, verdict:"", fixes:[], checklistAI:[], summary:String(out.summary||""), oneIdea:String(out.oneIdea||"")};
-    DIMS.forEach(d=>{ const s = (out.scores||{})[d.k] || {}; v.scores[d.k] = {score:clamp(s.score), works:String(s.works||""), fails:String(s.fails||"")}; });
-    const sn = out.sanity || {};
-    v.sanity = {culture:String(sn.culture||""), enabler:String(sn.enabler||""), data:String(sn.data||"")};
-    v.fixes = (Array.isArray(out.fixes)?out.fixes:[]).slice(0,3).map(String);
-    v.checklistAI = CHECKS.map((c,k)=>{ const x = (out.checklist||[])[k] || {}; return {ok:!!x.ok, why:String(x.why||"")}; });
-    const t = total(v);
-    v.verdict = VERDICTS.includes(out.verdict) ? out.verdict : (t >= PASS ? "Ship now" : "Revise and rescore");
-    if (v.verdict === "Ship now" && t < PASS) v.verdict = "Revise and rescore";
-    i.versions = (i.versions||[]).concat([v]);
-    i.working = body;
-    i.approvedAt = null;
-    revision[i.id] = null;
-    touch(i); tab = "score";
-  });
-}
-
-async function draftRevision(){
-  const i = cur(); const v = latest(i); if (!i || !v) return; syncEditors(i);
-  const dir = ($("#revdir") || {}).value || "";
-  run("revise", async ()=>{
-    const out = await ask(`${DOCTRINE}
-
-Rewrite this work so it fixes the priority fixes and raises the RED+ score, while keeping the one idea. Keep the same format and casing as the original. Write it ready to use.
-${briefText(i)}
-Answers Mike gave:
-${qaText(i)}
-${i.crazy ? "The Crazy One: "+i.crazy.verdict+". Stands for: "+i.crazy.stands+". Honors: "+i.crazy.honors : ""}
-Current version (${total(v)} of 50):
-${i.working || v.text}
-Weakest dimensions: ${DIMS.map(d=>({d, s:scoreOf(v,d.k)})).sort((a,b)=>a.s-b.s).slice(0,2).map(x=>x.d.name+" "+x.s+": "+(v.scores[x.d.k].fails||"")).join(" | ")}
-Priority fixes: ${(v.fixes||[]).join(" | ")}
-${dir.trim() ? "Direction from Mike: " + dir.trim() : ""}
-
-Return JSON only: {"text":"the full revised version","changes":["what you changed and why, up to 4 short items"]}`, "complex", true);
-    revision[i.id] = {text:String(out.text||""), changes:(Array.isArray(out.changes)?out.changes:[]).slice(0,4).map(String)};
-  });
-}
-
-async function askCoach(){
-  const i = cur(); const v = latest(i); if (!i) return; syncEditors(i);
-  const qEl = $("#coachq"); const q = qEl ? qEl.value.trim() : "";
-  if (!q) return;
-  run("coach", async ()=>{
-    const out = await ask(`${DOCTRINE}
-
-Mike is working an idea toward an approved RED+ score and asks you a question. Answer in under 120 words, direct and specific to this idea. No preamble.
-${briefText(i)}
-Current version${v ? " ("+total(v)+" of 50)" : ""}:
-${currentText(i)}
-${v ? "Priority fixes: " + (v.fixes||[]).join(" | ") : ""}
-
-Mike's question: ${q}`, "default", false);
-    coach[i.id] = {q, a: out};
-  });
-}
-
-async function run(kind, fn){
-  if (busy) return;
-  busy = {kind}; errorMsg = ""; render();
-  try{ await fn(); }
-  catch(e){ errorMsg = (e && e.message) || "Something went wrong. Try again."; }
-  finally{ busy = null; render(); }
+function scoreVersion(i, force){
+  if (!canScore(i) && !force){ tab = "crazy"; showError("The Crazy One vetoed this. Fix the reason, or override the veto."); return; }
+  const text = currentText(i) || "";
+  if (!text.trim()){ tab = "brief"; showError("Add the work in the Brief before scoring."); return; }
+  const ans = effAnswers(i);
+  const open = TESTS.filter(t=>ans[t.id].a == null).length;
+  if (open && !confirmScore){ confirmScore = true; showError(`${open} test${open===1?" is":"s are"} unanswered and will count as No. Click Score again to lock it.`); return; }
+  confirmScore = false;
+  if (force && !canScore(i)) i.vetoOverride = true;
+  const cv = crazyVerdict(i.crazy);
+  const v = {n:(i.versions||[]).length + 1, at:Date.now(), text, answers:clone(ans), override:{}, verdictForced:null,
+    sanity:clone(i.sanity), notes:clone(i.notes), crazyState:cv.state, crazyReason:cv.reason, vetoOverride: cv.state !== "Worthy"};
+  Object.values(v.answers).forEach(x=>{ delete x.why; });
+  i.versions = i.versions.concat([v]);
+  i.working = text; i.approvedAt = null; i.fixDone = {}; errorMsg = "";
+  touch(i); tab = "score"; render(); window.scrollTo({top:0});
 }
 
 /* ---------- Render ---------- */
 function render(){ renderLib(); renderMain(); }
-
 function libItem(i){
   const st = status(i); const t = total(latest(i));
-  return `<button type="button" class="lib-item ${i.id===currentId?"on":""}" data-act="open" data-id="${esc(i.id)}">
+  return `<button type="button" class="lib-item ${i.id===currentId && view!=="rules"?"on":""}" data-act="open" data-id="${esc(i.id)}">
     <span class="t">${esc(i.title || "Untitled idea")}</span>
     <span class="n">${t==null?"··":esc(t)}</span>
     <span class="s"><span class="pill ${st.cls}">${esc(st.label)}</span>${esc(i.brand)}</span>
@@ -777,59 +1089,69 @@ function renderLib(){
 
 const STEPS = [
   {k:"brief", lab:"Brief", sub:"The idea and context"},
-  {k:"questions", lab:"Questions", sub:"Claude asks, you answer"},
-  {k:"crazy", lab:"Crazy One", sub:"Is this us"},
-  {k:"score", lab:"RED+ Score", sub:"Out of 50"},
+  {k:"crazy", lab:"The Crazy One", sub:"Is this us"},
+  {k:"stick", lab:"Simple Stick", sub:"Is it as simple as it can be"},
+  {k:"questions", lab:"Questions", sub:"25 tests, 2 points each"},
+  {k:"score", lab:"RED+ Score", sub:"Is it good enough to ship"},
   {k:"work", lab:"Work it", sub:"Revise and rescore"},
-  {k:"approve", lab:"Approve", sub:"40+ and checklist"}
+  {k:"approve", lab:"Approve", sub:"Worthy, 40+, checklist"}
 ];
 function stepState(i){
+  const ans = effAnswers(i);
   return {
-    brief: !!(i.title && i.work),
-    questions: (i.questions||[]).some(q=>q.a && q.a.trim()),
-    crazy: !!(i.crazy && i.crazy.verdict === "Worthy"),
+    brief: !!(i.title.trim() && i.work.trim()),
+    crazy: crazyVerdict(i.crazy).state === "Worthy",
+    stick: !!i.stick,
+    questions: TESTS.every(t=>ans[t.id].a != null),
     score: !!latest(i),
-    work: (i.versions||[]).length > 1,
+    work: i.versions.length > 1,
     approve: !!i.approvedAt
   };
 }
+const segYN = (act, attrs, val, labels, auto) => {
+  const [y,n] = labels || ["Yes","No"];
+  return `<div class="seg" role="group"><button type="button" data-act="${act}" ${attrs} data-v="1" class="${val===true?"on":""} ${val===true&&auto?"auto":""}" aria-pressed="${val===true}">${y}</button><button type="button" data-act="${act}" ${attrs} data-v="0" class="${val===false?"on neg":""} ${val===false&&auto?"auto":""}" aria-pressed="${val===false}">${n}</button></div>`;
+};
 
 function renderMain(){
   const m = $("#main");
+  const rb = $("#rbbtn"); if (rb) rb.classList.toggle("on", view === "rules");
+  if (view === "rules"){ m.innerHTML = rulebook(); const el = rbTarget && document.getElementById("rb-" + rbTarget); if (el) el.scrollIntoView({block:"start"}); else window.scrollTo({top:0}); rbTarget = ""; return; }
   const i = cur();
   if (!i){
     m.innerHTML = `<div class="empty"><h2>Give it an idea<span class="knot">.</span></h2><p class="lede">Start a new idea and run it through The Crazy One, the Simple Stick and the RED+ Filter.</p><button class="btn primary" data-act="new" type="button">Pull a new thread</button></div>`;
     return;
   }
-  const v = latest(i); const t = total(v); const st = status(i); const ss = stepState(i);
+  const v = latest(i); const st = status(i); const ss = stepState(i);
+  const cv = crazyVerdict(i.crazy);
+  const liveT = DIMS.reduce((s,d)=>s+dimFromAnswers(effAnswers(i), d.k),0);
+  const t = v ? total(v) : null;
   const idx = STEPS.findIndex(s=>s.k===tab);
   let doneCount = 0; for (const s of STEPS){ if (ss[s.k]) doneCount++; else break; }
   const reach = Math.max(0, Math.min(STEPS.length-1, Math.max(doneCount-1, idx)));
-  const showStick = i.stick && stickOpen[i.id];
 
   m.innerHTML = `
     ${errorMsg ? `<div class="notice err" role="alert"><span>${esc(errorMsg)}</span><button class="btn small" data-act="dismiss" type="button">Dismiss</button></div>` : ""}
+    ${notice && !errorMsg ? `<div class="notice info" role="status"><span>${esc(notice)}</span><button class="btn small" data-act="dismissn" type="button">Got it</button></div>` : ""}
     ${i.example ? `<div class="notice info"><span>Example built from a Morning Belle program. Scores are illustrations. Edit anything to make it yours.</span></div>` : ""}
     <div class="top">
       <div>
         <p class="label">${esc(i.brand)} · ${esc(i.type)}</p>
         <h1 style="margin-top:8px">${knotted(i.title || "Untitled idea")}</h1>
-        <div class="meta"><span class="pill ${st.cls}">${esc(st.label)}</span>${v?`<span class="chip">Version ${esc(v.n)}</span>`:""}${i.crazy?`<span class="chip">Crazy One: ${esc(i.crazy.verdict)}</span>`:""}</div>
-        <div class="tools">
-          <button class="btn ink" data-act="crazy" type="button" ${dis()}>The Crazy One<span class="knot">?</span></button>
-          <button class="btn primary" data-act="stick" type="button" ${dis()}>Hit it with the Simple Stick</button>
-          ${i.stick && !showStick ? `<button class="btn ghost" data-act="openstick" type="button">Last stick</button>` : ""}
-          ${busyFor("crazy","The Crazy One is reading it")}${busyFor("stick","Swinging the stick")}
+        <div class="meta">
+          <span class="pill ${st.cls}">${esc(st.label)}</span>
+          ${v?`<span class="chip">Version ${esc(v.n)}</span>`:""}
+          <button type="button" class="chip" data-act="tab" data-tab="crazy" style="cursor:pointer">Crazy One: ${esc(cv.state === "none" ? "not run" : cv.state)}${i.vetoOverride && cv.state!=="Worthy" ? ", overridden" : ""}</button>
+          <button type="button" class="chip" data-act="tab" data-tab="stick" style="cursor:pointer">Stick: ${i.stick ? "applied " + esc(fmtDate(i.stick.at)) : "not yet"}</button>
         </div>
       </div>
-      <div class="scorecard"><div class="num">${t==null?"··":esc(t)}<small>/50</small></div><div class="lbl">${t==null?"Not scored":(t>=PASS?"Passing":(PASS-t)+" to pass")}</div></div>
+      <div class="scorecard"><div class="num">${t!=null?esc(t):esc(liveT)}<small>/50</small></div><div class="lbl">${t!=null ? (t>=PASS?"Version " + v.n + ", passing":"Version " + v.n + ", " + (PASS-t) + " to pass") : "Live, not scored"}</div></div>
     </div>
-    ${showStick ? stickPanel(i) : ""}
     <div class="grid">
       <nav class="steps" aria-label="Steps">
         <div class="thread"></div>
         <svg class="tie" viewBox="0 0 22 14" aria-hidden="true"><path d="M2 7 c 4 -7, 12 -7, 9 0 c -3 7, -11 3, -4 -2 c 6 -4, 11 2, 13 2" fill="none" stroke="#B30006" stroke-width="2.5" stroke-linecap="round"/></svg>
-        ${STEPS.map((s,n)=>`<button type="button" class="step ${tab===s.k?"on":""} ${ss[s.k]&&tab!==s.k?"done":""}" data-act="tab" data-tab="${s.k}"><span class="dot">${ss[s.k]&&tab!==s.k?"✓":n+1}</span><span class="lab">${s.lab}<span class="sub">${s.sub}</span></span></button>`).join("")}
+        ${STEPS.map((s,n)=>`<button type="button" class="step ${tab===s.k?"on":""} ${ss[s.k]&&tab!==s.k?"done":""}" data-act="tab" data-tab="${s.k}" ${tab===s.k?'aria-current="step"':""}><span class="dot">${ss[s.k]&&tab!==s.k?"✓":n+1}</span><span class="lab">${s.lab}<span class="sub">${s.sub}</span></span></button>`).join("")}
       </nav>
       <section class="panel">${panel(i)}</section>
     </div>`;
@@ -837,117 +1159,226 @@ function renderMain(){
   if (th && tg){ const h = Math.max(0, tg.offsetTop + tg.offsetHeight/2 - 18); th.style.height = h + "px"; if (tie) tie.style.top = (18 + h - 7) + "px"; }
 }
 
-function busyFor(kind, label){ return busy && busy.kind===kind ? `<span class="busy"><span class="spin"></span>${esc(label)}</span>` : ""; }
-const dis = () => busy ? "disabled" : "";
-
 function panel(i){
   if (tab==="brief") return briefPanel(i);
-  if (tab==="questions") return questionsPanel(i);
   if (tab==="crazy") return crazyPanel(i);
+  if (tab==="stick") return stickPanel(i);
+  if (tab==="questions") return questionsPanel(i);
   if (tab==="score") return scorePanel(i);
   if (tab==="work") return workPanel(i);
   return approvePanel(i);
 }
+const head = (step, title, knot, lede, sec) => `<div><div class="headrow"><p class="label">${esc(step)}</p>${sec?`<button type="button" class="rulelink" data-act="rules" data-sec="${sec}">The rule</button>`:""}</div><h2 style="margin-top:6px">${esc(title)}<span class="knot">${knot}</span></h2>${lede?`<p class="lede">${lede}</p>`:""}</div>`;
 
-function vetoNote(i){
-  return vetoed(i) ? `<div class="veto"><b>Vetoed</b>${esc(i.crazy.reason || "The Crazy One says Not Worthy.")}</div>` : "";
-}
-function scoreButtons(i, label){
-  if (vetoed(i)) return `<button class="btn ink" data-act="tab" data-tab="crazy" type="button">See the veto</button><button class="btn ghost" data-act="scoreforce" type="button" ${dis()}>Override the veto and score</button>`;
-  return `<button class="btn primary" data-act="score" type="button" ${dis()}>${label}</button>`;
-}
-
+/* Brief */
 function briefPanel(i){
   const opt = (arr, val) => arr.map(x=>`<option ${x===val?"selected":""}>${esc(x)}</option>`).join("");
   return `
-    <div><p class="label">Step one</p><h2 style="margin-top:6px">The brief<span class="knot">.</span></h2><p class="lede">One asset, one idea. If you cannot write the one idea in a sentence, it is not ready.</p></div>
+    ${head("Step one","The brief",".","One asset, one idea. If you cannot write the one idea in a sentence, it is not ready.","order")}
     <div class="fields">
       <div class="field full"><label for="f-title">Idea name</label><input type="text" id="f-title" data-f="title" value="${esc(i.title)}" placeholder="Own More Mornings"></div>
       <div class="field"><label for="f-brand">Brand</label><select id="f-brand" data-f="brand">${opt(BRANDS,i.brand)}</select></div>
       <div class="field"><label for="f-type">Asset type</label><select id="f-type" data-f="type">${opt(TYPES,i.type)}</select></div>
       <div class="field"><label for="f-obj">Objective</label><input type="text" id="f-obj" data-f="objective" value="${esc(i.objective)}" placeholder="What business result should move?"></div>
       <div class="field"><label for="f-aud">Audience</label><input type="text" id="f-aud" data-f="audience" value="${esc(i.audience)}" placeholder="Who, specifically?"></div>
-      <div class="field full"><label for="f-one">One idea</label><input type="text" id="f-one" data-f="oneIdea" value="${esc(i.oneIdea)}" placeholder="The single sentence that captures it"></div>
-      <div class="field full"><label for="f-work">The work</label><textarea id="f-work" data-f="work" rows="7" placeholder="Paste the copy, or describe the concept, offer, or launch as it would reach the guest.">${esc(i.work)}</textarea><span class="hint">This is what gets judged as version 1.</span></div>
+      <div class="field full"><label for="f-one">One idea</label><input type="text" id="f-one" data-f="oneIdea" value="${esc(i.oneIdea)}" placeholder="The single sentence that captures it, 25 words or fewer"><span class="hint" id="oneHint">${esc(countWords(i.oneIdea))} words.</span></div>
+      <div class="field full"><label for="f-work">The work</label><textarea id="f-work" data-f="work" rows="7" placeholder="Paste the copy, or describe the concept, offer or launch exactly as it reaches the guest.">${esc(i.work)}</textarea><span class="hint">This is what The Crazy One, the Stick and RED+ judge as version 1.${latest(i) ? " It is locked as version 1. Edit the working version in Work it." : ""}</span></div>
     </div>
+    <div><p class="label" style="margin-bottom:8px">App read of the work</p><div class="lc" id="lc-brief">${checkRows(i.work, i)}</div></div>
     <div class="actions">
-      <button class="btn primary" data-act="genq" type="button" ${dis()}>Get questions</button>
-      <button class="btn" data-act="crazy" type="button" ${dis()}>Skip to The Crazy One</button>
-      ${busyFor("questions","Claude is reading the brief")}
+      <button class="btn primary" data-act="tab" data-tab="crazy" type="button">Next: The Crazy One</button>
       <span class="spacer"></span>
       ${i.example ? "" : `<button class="btn ghost" data-act="delete" type="button">${confirmDelete?"Click again to delete":"Delete idea"}</button>`}
     </div>`;
 }
 
-function questionsPanel(i){
-  const qs = i.questions || [];
-  if (!qs.length) return `
-    <div><p class="label">Step two</p><h2 style="margin-top:6px">Questions<span class="knot">?</span></h2><p class="lede">Claude reads the brief and asks the questions that would change the score most.</p></div>
-    <div class="empty"><span>No questions yet.</span><div class="actions"><button class="btn primary" data-act="genq" type="button" ${dis()}>Get questions</button>${busyFor("questions","Claude is reading the brief")}</div></div>`;
-  return `
-    <div><p class="label">Step two</p><h2 style="margin-top:6px">Questions<span class="knot">?</span></h2><p class="lede">Answer what you can. Short and specific beats long. Blank counts as unknown.</p></div>
-    <div class="qs">${qs.map((q,n)=>`
-      <div class="q"><span class="k">${n+1}</span><div><div class="qq">${esc(q.q)}</div><div class="why">${esc(q.why)}</div></div>
-      <textarea aria-label="Answer to question ${n+1}" data-qa="${n}" rows="2">${esc(q.a)}</textarea></div>`).join("")}
-    </div>
-    <div class="actions">
-      <button class="btn primary" data-act="crazy" type="button" ${dis()}>Run The Crazy One</button>
-      <button class="btn" data-act="genq" type="button" ${dis()}>New questions</button>
-      ${busyFor("questions","Thinking")}${busyFor("crazy","The Crazy One is reading it")}
-    </div>`;
+/* The Crazy One */
+function crazyStatusChip(q){ return `<span class="st ${q.ok?"ok":q.pending?"na":"bad"}">${esc(q.ok ? q.msg : q.pending ? "Open" : "Counts as no")}</span>`; }
+function crazyBand(i){
+  const cv = crazyVerdict(i.crazy);
+  if (cv.state === "none") return `<div class="verdictband" style="background:#FBF8F1"><div><b>Not run<span class="knot">.</span></b><p>Answer every question directly. A vague answer counts as no.</p></div></div>`;
+  const worthy = cv.state === "Worthy";
+  return `<div class="verdictband ${worthy?"worthy":"not"}">
+    <div><b>${worthy?"Worthy":"Not Worthy"}<span class="knot">.</span></b>
+    <p>${worthy ? "Send it through the Simple Stick, then to RED+." : esc(cv.reason)}</p>
+    ${!worthy && cv.fails.length > 1 ? `<ul class="failist">${cv.fails.slice(1).map(f=>`<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+    ${!worthy && i.vetoOverride ? `<p style="color:var(--yellow)">Veto overridden. Scoring is open, approval stays locked until it is Worthy.</p>` : ""}</div>
+  </div>`;
 }
-
 function crazyPanel(i){
-  const c = i.crazy;
-  const head = `<div><p class="label">Step three</p><h2 style="margin-top:6px">The Crazy One<span class="knot">?</span></h2><p class="lede">RED+ asks if the work is good. The Crazy One asks if the work is us. It runs before scoring and it has veto power.</p></div>`;
-  if (!c) return head + `
-    <ol class="fiveq">${FIVEQ.map(q=>`<li><span>${esc(q)}<span class="qmark">?</span></span></li>`).join("")}</ol>
-    <div class="actions"><button class="btn ink" data-act="crazy" type="button" ${dis()}>Run The Crazy One</button>${busyFor("crazy","The Crazy One is reading it")}</div>`;
-  const worthy = c.verdict === "Worthy";
-  const bt = (k,l) => `<span class="btag ${c.basics[k]==="Broken"?"broken":""}">${l}: ${esc(c.basics[k])}</span>`;
-  return head + `
-    <div class="verdictband ${worthy?"worthy":"not"}">
-      <div><b>${worthy?"Worthy":"Not Worthy"}<span class="knot">.</span></b><p>${esc(worthy ? (c.next || "Hit it with the Simple Stick, then score.") : (c.reason || "Back to Strategic Core."))}</p></div>
-      <span class="muted" style="font-size:12px;${worthy?"":"color:var(--paper)"}">${esc(fmtDate(c.at))}</span>
+  const c = i.crazy; const q = crazyQ(c); const cv = crazyVerdict(c);
+  const bt = (k, label, hint) => `<div class="basicrow"><div><b>${label}</b><span>${hint}</span></div>${segYN("cbasic", `data-f="${k}"`, c.basics[k]==null?null:c.basics[k]==="Clear", ["Clear","Broken"])}</div>`;
+  return `
+    ${head("Step two","The Crazy One","?","RED+ asks if the work is good. The Crazy One asks if the work is us. It runs before scoring and it has veto power.","crazy")}
+    <div id="cverdict">${crazyBand(i)}</div>
+    <div class="cq">
+      <div class="cqh"><span class="cqn">1</span><span class="cqt">What are we cutting so this can matter<span class="qmark">?</span></span><span id="cs-cut">${crazyStatusChip(q.cut)}</span></div>
+      <textarea data-cf="cut" rows="3" placeholder="One cut per line: the offers, words, channels or features we are dropping" aria-label="What we are cutting">${esc(c.cut)}</textarea>
     </div>
-    <div class="rows">
-      <div class="row"><span class="k">Cut list</span><span class="v">${esc(c.cut)}</span></div>
-      <div class="row"><span class="k">Stands for</span><span class="v">${esc(c.stands)}</span></div>
-      <div class="row"><span class="k">Honors</span><span class="v">${esc(c.honors)}</span></div>
-      <div class="row"><span class="k">Could anyone else</span><span class="v">${esc(c.anyone)}</span></div>
-      <div class="row"><span class="k">Who will criticize</span><span class="v">${esc(c.critic)}</span></div>
-      <div class="row"><span class="k">Trade off</span><span class="v">${c.tradeoff ? esc(c.tradeoff) : `<span style="color:var(--red);font-weight:600">Empty. No critic, no conviction.</span>`}</span></div>
-      <div class="row"><span class="k">Basics check</span><span class="v"><span class="basics">${bt("product","Product")}${bt("message","Message")}${bt("delivery","Delivery")}</span>${c.basics.note?`<span style="display:block;margin-top:8px">${esc(c.basics.note)}</span>`:""}</span></div>
+    <div class="cq">
+      <div class="cqh"><span class="cqn">2</span><span class="cqt">What do we stand for that survives any product change<span class="qmark">?</span></span><span id="cs-stands">${crazyStatusChip(q.stands)}</span></div>
+      <input type="text" data-cf="stands" value="${esc(c.stands)}" placeholder="The belief, not the item" aria-label="What we stand for">
+      <div class="inline"><span>Still true if the menu changed tomorrow?</span>${segYN("cyn", `data-f="survives"`, c.survives)}</div>
     </div>
+    <div class="cq">
+      <div class="cqh"><span class="cqn">3</span><span class="cqt">Who are we honoring, and what are they doing that deserves it<span class="qmark">?</span></span><span id="cs-honors">${crazyStatusChip(q.honors)}</span></div>
+      <div class="fields"><input type="text" data-cf="honorWho" value="${esc(c.honorWho)}" placeholder="Who: a person, not us" aria-label="Who we honor"><input type="text" data-cf="honorWhat" value="${esc(c.honorWhat)}" placeholder="What they are doing that deserves it" aria-label="What they are doing"></div>
+    </div>
+    <div class="cq">
+      <div class="cqh"><span class="cqn">4</span><span class="cqt">Could anyone else even attempt this<span class="qmark">?</span></span><span id="cs-anyone">${crazyStatusChip(q.anyone)}</span></div>
+      <div class="inline"><span>Could a competitor attempt it?</span>${segYN("cyn", `data-f="anyone"`, c.anyone)}</div>
+      <input type="text" data-cf="anyoneWhy" value="${esc(c.anyoneWhy)}" placeholder="Why only us" aria-label="Why only us">
+    </div>
+    <div class="cq">
+      <div class="cqh"><span class="cqn">5</span><span class="cqt">Who will criticize this, and are we fine with that<span class="qmark">?</span></span><span id="cs-critic">${crazyStatusChip(q.critic)}</span></div>
+      <input type="text" data-cf="critic" value="${esc(c.critic)}" placeholder="Who will push back" aria-label="Who will criticize">
+      <div class="inline"><span>Are we fine with that?</span>${segYN("cyn", `data-f="fine"`, c.fine)}</div>
+      <input type="text" data-cf="tradeoff" value="${esc(c.tradeoff)}" placeholder="The trade off we accept" aria-label="Trade off">
+    </div>
+    <div class="cq">
+      <div class="cqh"><span class="cqn">+</span><span class="cqt">Basics check: the plate, the message, the delivery</span><span id="cs-basics">${crazyStatusChip(q.basics)}</span></div>
+      ${bt("product","Product","The plate.")}${bt("message","Message","What we say.")}${bt("delivery","Delivery","The room, the service, the channel.")}
+      <input type="text" data-cf="basicsNote" value="${esc(c.basicsNote)}" placeholder="Note on anything broken" aria-label="Basics note">
+    </div>
+    <div class="actions" id="cactions">${crazyActions(i)}</div>`;
+}
+function crazyActions(i){
+  const cv = crazyVerdict(i.crazy);
+  if (cv.state === "Worthy") return `<button class="btn primary" data-act="tab" data-tab="stick" type="button">Next: the Simple Stick</button>`;
+  if (cv.state === "none") return `<button class="btn" data-act="tab" data-tab="brief" type="button">Back to the brief</button>`;
+  return `<button class="btn primary" data-act="tab" data-tab="${latest(i)?"work":"brief"}" type="button">Back to ${latest(i)?"Work it":"the brief"}</button>
+    <button class="btn" data-act="tab" data-tab="stick" type="button">Use the Simple Stick anyway</button>
+    ${i.vetoOverride ? `<button class="btn ghost" data-act="restoreveto" type="button">Restore the veto</button>` : `<button class="btn ghost" data-act="overrideveto" type="button">Override the veto</button>`}`;
+}
+function updateCrazyLive(i){
+  const q = crazyQ(i.crazy);
+  [["cut","cut"],["stands","stands"],["honors","honors"],["anyone","anyone"],["critic","critic"],["basics","basics"]].forEach(([k,id])=>{ const el = $("#cs-"+id); if (el) el.innerHTML = crazyStatusChip(q[k]); });
+  const b = $("#cverdict"); if (b) b.innerHTML = crazyBand(i);
+  const a = $("#cactions"); if (a) a.innerHTML = crazyActions(i);
+}
+
+/* The Simple Stick */
+function stickPanel(i){
+  const text = currentText(i) || "";
+  if (!text.trim()) return head("Step three","The Simple Stick",".","The stick edits. It never scores.") + `<div class="empty"><span>Add the work in the Brief first.</span><button class="btn primary" data-act="tab" data-tab="brief" type="button">Go to the brief</button></div>`;
+  ensureSession(i);
+  const s = i.stickSession;
+  const stale = s.original !== text;
+  const tokens = sessionTokens(s);
+  const cutSet = new Set(s.cuts);
+  const seen = new Set();
+  const mbr = i.brand==="Morning Belle";
+  const flags = tokens.map(tk=>tokenFlags(tk, s.mode, seen, mbr));
+  const elevT = String(s.elev||"").trim();
+  const board = tokens.map((tk,k)=>{
+    if (tk === "\n") return "<br>";
+    if (!tk.trim()) return `<span class="tok sp">${esc(tk)}</span>`;
+    const cls = ["tok", cutSet.has(k)?"cut":"", flags[k].length&&!cutSet.has(k)?"flag":"", elevT && tk.trim()===elevT && !cutSet.has(k)?"elev":""].join(" ");
+    return `<button type="button" class="${cls}" data-act="tok" data-k="${k}" title="${esc(flags[k].join(", ") || (s.tool==="cut"?"Click to cut":"Click to elevate"))}">${esc(tk)}</button>`;
+  }).join("");
+  const sugs = tokens.map((tk,k)=>({k, tk, f:flags[k]})).filter(x=>x.f.length && !cutSet.has(x.k));
+  const fix = sessionFix(s);
+  const before = countWords(s.original), after = countWords(fix);
+  const pct = before ? Math.round((before-after)/before*100) : 0;
+  const aFix = analyze(fix, i);
+  const cutDone = s.cutLog.length + s.cuts.length > 0 || s.noCut;
+  const segMode = ["sentences","phrases","words"].map(mo=>`<button type="button" data-act="smode" data-m="${mo}" class="${s.mode===mo?"on":""}">${mo}</button>`).join("");
+  const segTool = `<button type="button" data-act="stool" data-t="cut" class="${s.tool==="cut"?"on":""}">Cut</button><button type="button" data-act="stool" data-t="elev" class="${s.tool==="elev"?"on":""}" ${s.mode==="words"?"disabled":""}>Elevate</button>`;
+  const secW = Math.min(100, aFix.seconds / (BUDGET_SECONDS*2) * 100);
+  const doneTag = ok => `<span class="st ${ok?"ok":"na"}">${ok?"Done":"Open"}</span>`;
+  return `
+    ${head("Step three","The Simple Stick",".","The stick edits. It never scores. It only removes and elevates, it never adds. Click the work to cut it. Switch to Elevate to pick the one truth.","stick")}
+    ${stale ? `<div class="notice info"><span>The text changed since you started this stick. Your cuts are on the older text.</span><button class="btn small" data-act="sstart" type="button">Start over on the current text</button></div>` : ""}
+    <div class="toolbar">
+      <div><span class="tl">Cut by</span><div class="seg">${segMode}</div></div>
+      <div><span class="tl">Tool</span><div class="seg">${segTool}</div></div>
+      <button class="btn ghost" data-act="sreset" type="button">Undo all</button>
+    </div>
+    <div class="board" aria-label="The work, click to cut">${board}</div>
+    <div class="swings">
+      <div class="swing">
+        <header><h3><em>1</em>What shouldn't be there<span class="qmark">?</span></h3>${doneTag(cutDone)}</header>
+        ${sugs.length ? `<div class="sugs">${sugs.slice(0,14).map(x=>`<div class="sug"><span><q>${esc(x.tk.trim().slice(0,90))}${x.tk.trim().length>90?"…":""}</q><i>${esc(x.f.join(", "))}</i></span><button class="btn small" data-act="tok" data-k="${x.k}" data-force="cut" type="button">Cut</button></div>`).join("")}</div>
+          <div class="actions"><button class="btn small" data-act="cutall" type="button">Cut every flag</button>${s.mode!=="words" && aFix.filler.length ? `<span class="muted" style="font-size:13px">Filler inside: ${esc(aFix.filler.join(", "))}. Switch to words to cut it.</span>`:""}</div>`
+          : `<p class="muted" style="margin:0;font-size:14px">No flags at this level. Read it again and cut anything that does not earn its place.</p>`}
+        ${!cutDone ? `<button class="btn ghost" data-act="nocut" type="button">Nothing to cut</button>` : ""}
+      </div>
+      <div class="swing">
+        <header><h3><em>2</em>What needs to stand out more<span class="qmark">?</span></h3>${doneTag(!!elevT)}</header>
+        ${elevT ? `<p style="margin:0;font-weight:600">${esc(elevT)}</p>` : `<p class="muted" style="margin:0;font-size:14px">Switch the tool to Elevate and click the one truth.${s.mode==="words"?" Elevate works on sentences or phrases.":""}</p>`}
+        <label style="display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600"><input type="checkbox" class="tickbox" data-act="slead" ${s.lead?"checked":""}> Lead with it</label>
+        ${elevT ? `<button class="btn ghost" data-act="sunelev" type="button">Clear</button>` : ""}
+      </div>
+      <div class="swing">
+        <header><h3><em>3</em>The busiest reader's first impression<span class="qmark">?</span></h3>${doneTag(s.readOk!=null)}</header>
+        <select data-act="spersona" aria-label="Busiest reader">${Object.entries(PERSONAS).map(([k,l])=>`<option value="${k}" ${s.persona===k?"selected":""}>${esc(l)}</option>`).join("")}</select>
+        <div class="gauge" role="img" aria-label="${aFix.seconds} seconds"><i style="width:${secW}%"></i><span class="ten"></span></div>
+        <p style="margin:0;font-size:14px"><b>${aFix.words} words, about ${aFix.seconds} seconds.</b> ${aFix.seconds <= BUDGET_SECONDS ? "Inside ten seconds." : "Over ten seconds. Keep swinging."}</p>
+        <div class="inline" style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-size:14px;font-weight:600">Read it cold as them. Did they get it?</span>${segYN("sread","",s.readOk)}</div>
+      </div>
+      <div class="swing">
+        <header><h3><em>4</em>Is it one idea<span class="qmark">?</span></h3>${doneTag(s.oneOk!=null)}</header>
+        <p style="margin:0;font-size:14px">${i.oneIdea.trim() ? `<b>The brief says:</b> ${esc(i.oneIdea)}` : `<span style="color:var(--red);font-weight:600">No one idea in the brief yet.</span>`}</p>
+        <p style="margin:0;font-size:13px" class="muted">${aFix.ctas.length} next action${aFix.ctas.length===1?"":"s"}${aFix.ctas.length?": "+esc(aFix.ctas.join(", ")):""}. ${aFix.offers.length} offer${aFix.offers.length===1?"":"s"}${aFix.offers.length?": "+esc(aFix.offers.join(", ")):""}.${aFix.ctas.length>1||aFix.offers.length>1?" If there are two, pick one.":""}</p>
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-size:14px;font-weight:600">It is one idea.</span>${segYN("sone","",s.oneOk,["True","Two ideas"])}</div>
+      </div>
+    </div>
+    <div class="fixbox">
+      <p class="label">The fix</p>
+      <pre>${esc(fix || "Everything is cut. Undo something.")}</pre>
+      <div class="fixstats"><span><b>${before}</b>words before</span><span><b>${after}</b>words after</span><span><b>${pct}%</b>cut</span><span><b>${aFix.seconds}s</b>to read</span></div>
+    </div>
+    ${i.stick ? `<p class="muted" style="margin:0;font-size:13px">Last applied ${esc(fmtDate(i.stick.at))}: ${esc(i.stick.before)} words to ${esc(i.stick.after)}.</p>` : ""}
     <div class="actions">
-      ${worthy
-        ? `<button class="btn primary" data-act="stick" type="button" ${dis()}>Hit it with the Simple Stick</button><button class="btn" data-act="score" type="button" ${dis()}>${latest(i)?"Rescore":"Score it"}</button>`
-        : `<button class="btn primary" data-act="tab" data-tab="${latest(i)?"work":"brief"}" type="button">Fix it</button><button class="btn ink" data-act="crazy" type="button" ${dis()}>Run it again</button><button class="btn ghost" data-act="scoreforce" type="button" ${dis()}>Override the veto and score</button>`}
-      ${busyFor("crazy","The Crazy One is reading it")}${busyFor("stick","Swinging the stick")}${busyFor("score","Running the RED+ Filter")}
+      <button class="btn primary" data-act="sapply" type="button">Apply the fix to ${s.src==="working"?"the working version":"the brief"}</button>
+      <button class="btn" data-act="tab" data-tab="questions" type="button">Skip to the questions</button>
     </div>`;
 }
 
-function stickPanel(i){
-  const s = i.stick;
-  const tgt = s.target === "working" && latest(i) ? "the working version" : "the brief";
-  return `<section class="stick" aria-label="Simple Stick">
-    <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
-      <div><p class="label" style="color:var(--ink)">Edits only. Never scores.</p><h2 style="margin-top:6px">The Simple Stick<span class="knot">.</span></h2></div>
-      <button class="btn small" data-act="closestick" type="button">Close</button>
+/* Questions: 25 RED+ tests */
+function questionsPanel(i){
+  const ans = effAnswers(i);
+  const v = latest(i);
+  const live = DIMS.reduce((s,d)=>s+dimFromAnswers(ans,d.k),0);
+  const open = TESTS.filter(t=>ans[t.id].a==null).length;
+  const need = Math.max(0, Math.ceil((PASS-live)/2));
+  const nextN = v ? v.n + 1 : 1;
+  const text = currentText(i) || "";
+  const blocks = DIMS.map(d=>{
+    const ts = TESTS.filter(t=>t.d===d.k);
+    const n = i.notes[d.k] || {};
+    return `<div class="dimblock">
+      <header><div><h3>${d.name}<span>${d.sub}</span></h3><p>${esc(d.q)}?</p></div><span class="dimscore">${dimFromAnswers(ans,d.k)}<small>/10</small></span></header>
+      ${ts.map(t=>{ const a = ans[t.id]; return `<div class="test">
+        <div><div class="tq">${esc(t.q)}<span class="qmark">?</span></div><div class="th">${esc(t.help)}</div>${a.src==="app"?`<div class="appread"><span class="atag">App read</span>${esc(a.why)}</div>`:""}</div>
+        <div class="segwrap">${segYN("ans", `data-t="${t.id}"`, a.a, null, a.src==="app")}<span class="srcnote">${a.src==="you"?"Your call":a.src==="app"?"App read, click to decide":"Open"}</span></div>
+      </div>`; }).join("")}
+      <details class="notes" ${n.works||n.fails?"open":""}><summary>+ Notes for ${d.name}</summary><div class="two"><textarea data-nf="${d.k}:works" rows="2" placeholder="What works" aria-label="${d.name} what works">${esc(n.works||"")}</textarea><textarea data-nf="${d.k}:fails" rows="2" placeholder="What fails" aria-label="${d.name} what fails">${esc(n.fails||"")}</textarea></div></details>
+    </div>`;
+  }).join("");
+  const s = i.sanity;
+  return `
+    ${head("Step four","The questions","?","Twenty five yes or no tests, five per dimension, two points each. The app reads the text where it can. Your call always wins. Click a chosen answer again to clear it.","tests")}
+    <div class="livebar"><span class="big">${live}<small>/50</small></span><span>${open ? `<b>${open}</b> open, counts as no. ` : "All answered. "}${live>=PASS ? "Clears the bar." : `<b>${need}</b> more yes to pass.`}</span><span style="margin-left:auto">Version ${nextN}</span></div>
+    ${v ? `<div class="notice info"><span>Your answers carry over from version ${esc(v.n)}. Recheck anything the edit changed.</span></div>` : ""}
+    ${!canScore(i) ? `<div class="veto"><b>Vetoed</b>${esc(crazyVerdict(i.crazy).reason || "Run The Crazy One first.")}</div>` : ""}
+    <details class="ver" ${v?"":"open"}><summary><span class="vn">Text</span><span class="vd" style="grid-column:2 / span 2">What you are judging, ${countWords(text)} words</span><span></span></summary><pre>${esc(text || "No work yet.")}</pre></details>
+    ${blocks}
+    <div class="dimblock">
+      <header><div><h3>Sanity checks<span>Not scored</span></h3><p>Pressure tests. They feed the approval checklist.</p></div></header>
+      <div class="test"><div><div class="tq">Culture Connector. What human or cultural truth is this attached to<span class="qmark">?</span></div><input type="text" data-sf="culture" value="${esc(s.culture)}" placeholder="The truth" style="margin-top:8px" aria-label="Culture truth"></div><div class="segwrap">${segYN("san", `data-f="share"`, s.share, ["Shareable","No"])}<span class="srcnote">Would anyone share it?</span></div></div>
+      <div class="test"><div><div class="tq">Brand Enabler. How does a GM run this on a busy shift<span class="qmark">?</span></div><input type="text" data-sf="enabler" value="${esc(s.enabler)}" placeholder="How it runs in the store" style="margin-top:8px" aria-label="How a GM runs it"></div><div class="segwrap">${segYN("san", `data-f="gm"`, s.gm, ["Runs clean","No"])}<span class="srcnote">Could a GM execute it?</span></div></div>
+      <div class="test"><div><div class="tq">Data Hacker. What exact behavior changes, and what metric proves it<span class="qmark">?</span></div><div class="fields" style="margin-top:8px"><input type="text" data-sf="behavior" value="${esc(s.behavior)}" placeholder="Behavior" aria-label="Behavior"><input type="text" data-sf="metric" value="${esc(s.metric)}" placeholder="Metric" aria-label="Metric"></div></div><span></span></div>
     </div>
-    <div class="rows">
-      <div class="row"><span class="k">Cut</span><span class="v">${s.cut.length?`<ul class="cutlist">${s.cut.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"Nothing to cut."}</span></div>
-      <div class="row"><span class="k">Elevate</span><span class="v">${esc(s.elevate)}</span></div>
-      <div class="row"><span class="k">Ten second read</span><span class="v">${esc(s.tenSecond)}</span></div>
-      <div class="row"><span class="k">One idea</span><span class="v">${esc(s.oneIdea)}</span></div>
-    </div>
-    <div><p class="label" style="color:var(--ink);margin-bottom:8px">The fix</p><pre>${esc(s.fix)}</pre></div>
-    <div class="actions"><button class="btn ink" data-act="usestick" type="button">Use the fix as ${esc(tgt)}</button></div>
-  </section>`;
+    <div class="actions">
+      ${canScore(i) ? `<button class="btn primary" data-act="score" type="button">Score version ${nextN}</button>` : `<button class="btn ink" data-act="tab" data-tab="crazy" type="button">See the veto</button><button class="btn ghost" data-act="scoreforce" type="button">Override the veto and score</button>`}
+      <button class="btn ghost" data-act="appall" type="button">Clear my calls, use app reads</button>
+    </div>`;
 }
 
+/* Score */
 function trendSVG(i){
-  const vs = i.versions || []; if (vs.length < 1) return "";
+  const vs = i.versions || []; if (!vs.length) return "";
   const W = 300, H = 110, pad = 16;
   const lo = Math.max(0, Math.min(20, Math.min.apply(null, vs.map(total)) - 6));
   const x = n => vs.length===1 ? W/2 : pad + n*(W-2*pad)/(vs.length-1);
@@ -959,112 +1390,101 @@ function trendSVG(i){
     <line x1="${pad}" x2="${W-pad}" y1="${y(PASS)}" y2="${y(PASS)}" stroke="#B30006" stroke-width="2" stroke-dasharray="4 4"/>
     <text x="${pad}" y="${y(PASS)-6}" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600" font-size="10" fill="#B30006">40 PASS</text>
     <path d="${line}" fill="none" stroke="#1C1815" stroke-width="3"/>
-    ${pts.map((p,n)=>`<rect x="${p[0]-5}" y="${p[1]-5}" width="10" height="10" fill="${n===pts.length-1?"#B30006":"#1C1815"}"/><text x="${p[0]}" y="${p[1]+20}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="12" fill="#B30006">${esc(total(vs[n]))}</text>`).join("")}
+    ${pts.map((p,n)=>`<rect x="${p[0]-5}" y="${p[1]-5}" width="10" height="10" fill="${n===pts.length-1?"#B30006":"#1C1815"}"/><text x="${p[0]}" y="${Math.min(H-4,p[1]+20)}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="12" fill="#B30006">${esc(total(vs[n]))}</text>`).join("")}
   </svg>`;
 }
-
 function scorePanel(i){
   const v = latest(i);
-  if (!v) return `
-    <div><p class="label">Step four</p><h2 style="margin-top:6px">RED+ score<span class="knot">.</span></h2><p class="lede">Five dimensions, ten points each. Forty passes.</p></div>
-    ${vetoNote(i)}
-    <div class="empty"><span>Not scored yet.</span><div class="actions">${scoreButtons(i,"Score it")}${busyFor("score","Running the RED+ Filter")}</div></div>`;
-  const t = total(v);
+  if (!v) return head("Step five","RED+ score",".","Five dimensions, ten points each. Forty passes.","verdict") + `<div class="empty"><span>Not scored yet. Answer the questions, then score.</span><button class="btn primary" data-act="tab" data-tab="questions" type="button">Go to the questions</button></div>`;
+  const t = total(v); const verdict = verdictOf(v); const fixes = fixesOf(v);
+  const s = v.sanity || {};
   return `
     <div class="scorehead">
-      <div>
-        <p class="label">Step four · Version ${esc(v.n)}</p>
-        <h2 style="margin-top:6px">RED+ review<span class="knot">.</span></h2>
-        <div class="meter" role="img" aria-label="${t} of 50"><div class="fill" style="width:${t*2}%"></div><div class="mark40"></div></div>
-      </div>
-      <span class="verdict ${verdictCls(v.verdict)}">${esc(v.verdict)}</span>
+      <div><p class="label">Step five · Version ${esc(v.n)} · ${esc(fmtDate(v.at))}</p><h2 style="margin-top:6px">RED+ review<span class="knot">.</span></h2>
+        <div class="meter" role="img" aria-label="${t} of 50"><div class="fill" style="width:${t*2}%"></div><div class="mark40"></div></div></div>
+      <span class="verdict ${verdictCls(verdict)}">${esc(verdict)}</span>
     </div>
-    ${v.summary?`<p class="summary">${esc(v.summary)}</p>`:""}
-    ${v.oneIdea?`<p class="oneidea">${esc(v.oneIdea.replace(/[.!]+$/,""))}</p>`:""}
+    <p class="summary">${esc(summaryOf(v))}</p>
+    ${(i.oneIdea||v.oneIdea) ? `<p class="oneidea">${esc(String(v.oneIdea||i.oneIdea).replace(/[.!]+$/,""))}</p>` : ""}
+    ${v.vetoOverride ? `<div class="veto"><b>Scored over a veto</b>${esc(v.crazyReason || "The Crazy One said Not Worthy.")}</div>` : ""}
     <div class="dims">${DIMS.map(d=>{
-      const s = scoreOf(v,d.k); const ed = v.override && v.override[d.k]!=null && v.override[d.k]!==clamp(v.scores[d.k].score);
+      const sc = scoreOf(v,d.k); const base = baseScore(v,d.k); const ed = v.override && v.override[d.k]!=null && v.override[d.k]!==base;
+      const wf = worksFails(v,d.k); const n = (v.notes||{})[d.k] || {};
       return `<div class="dim">
-        <div><h3>${d.name}<span>${d.sub}</span></h3><p class="dq">${d.q}</p>
-          <div class="wf"><div class="w"><b>What works</b>${esc(v.scores[d.k].works)}</div><div class="f"><b>What fails</b>${esc(v.scores[d.k].fails)}</div></div></div>
+        <div><h3>${d.name}<span>${d.sub}</span></h3><p class="dq">${esc(d.q)}?</p>
+          <div class="wf"><div class="w"><b>What works</b>${wf.works.length?`<ul class="wlist">${wf.works.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"<span class='muted'>Nothing yet.</span>"}${n.works?`<p style="margin:6px 0 0;font-style:italic">${esc(n.works)}</p>`:""}</div>
+          <div class="f"><b>What fails</b>${wf.fails.length||wf.un.length?`<ul class="flist">${wf.fails.map(x=>`<li>${esc(x)}</li>`).join("")}${wf.un.map(x=>`<li class="un">${esc(x)} (unanswered)</li>`).join("")}</ul>`:"<span class='muted'>Nothing.</span>"}${n.fails?`<p style="margin:6px 0 0;font-style:italic">${esc(n.fails)}</p>`:""}</div></div></div>
         <div class="ctl">
-          <div class="stepper"><button type="button" aria-label="Lower ${d.name}" data-act="adj" data-k="${d.k}" data-d="-1">−</button><span class="v">${s}</span><button type="button" aria-label="Raise ${d.name}" data-act="adj" data-k="${d.k}" data-d="1">+</button></div>
-          <div class="bar"><i style="width:${s*10}%"></i></div>
-          ${ed?`<span class="edited">Your call. Claude said ${clamp(v.scores[d.k].score)}</span><button class="btn ghost" data-act="reset" data-k="${d.k}" type="button">Reset</button>`:""}
+          <div class="stepper"><button type="button" aria-label="Lower ${d.name}" data-act="adj" data-k="${d.k}" data-d="-1">−</button><span class="v">${sc}</span><button type="button" aria-label="Raise ${d.name}" data-act="adj" data-k="${d.k}" data-d="1">+</button></div>
+          <div class="bar"><i style="width:${sc*10}%"></i></div>
+          ${ed?`<span class="edited">Your override. Tests said ${base}</span><button class="btn ghost" data-act="reset" data-k="${d.k}" type="button">Reset</button>`:""}
         </div></div>`;}).join("")}
     </div>
-    <div>
-      <p class="label" style="margin-bottom:10px">Sanity checks</p>
+    <div><p class="label" style="margin-bottom:10px">Sanity checks</p>
       <div class="cards3">
-        <div class="mini"><b>Culture Connector</b><p>${esc(v.sanity.culture)}</p></div>
-        <div class="mini"><b>Brand Enabler</b><p>${esc(v.sanity.enabler)}</p></div>
-        <div class="mini"><b>Data Hacker</b><p>${esc(v.sanity.data)}</p></div>
-      </div>
-    </div>
-    ${(v.fixes||[]).length?`<div><p class="label" style="margin-bottom:10px">Priority fixes</p><ol class="fixes">${v.fixes.map(f=>`<li><span>${esc(f)}</span></li>`).join("")}</ol></div>`:""}
+        <div class="mini"><b>Culture Connector</b><p>${esc(s.culture || v.sanity && v.sanity.culture || "Not answered.")}${s.share===true?" Shareable.":s.share===false?" Not shareable.":""}</p></div>
+        <div class="mini"><b>Brand Enabler</b><p>${esc(s.enabler || "Not answered.")}${s.gm===true?" Runs clean.":s.gm===false?" Does not run clean yet.":""}</p></div>
+        <div class="mini"><b>Data Hacker</b><p>${esc([s.behavior, s.metric].filter(Boolean).join(". Metric: ") || s.data || "Not answered.")}</p></div>
+      </div></div>
+    ${fixes.length ? `<div><p class="label" style="margin-bottom:10px">Priority fixes</p><ol class="fixes">${fixes.map(f=>`<li><span>${esc(f)}</span></li>`).join("")}</ol></div>` : ""}
+    ${v.answers ? `<div><p class="label" style="margin-bottom:10px">Force one verdict</p><div class="vsel"><div class="seg">${VERDICTS.map(x=>`<button type="button" data-act="vforce" data-v="${esc(x)}" class="${verdict===x?"on":""}">${esc(x)}</button>`).join("")}</div>${v.verdictForced?`<button class="btn ghost" data-act="vauto" type="button">Back to the rule: ${esc(autoVerdict(v))}</button>`:`<span class="muted" style="font-size:13px">Set by rule. Pick another to force it.</span>`}</div></div>` : ""}
     <div class="actions">
       ${t>=PASS ? `<button class="btn primary" data-act="tab" data-tab="approve" type="button">Go to approval</button><button class="btn" data-act="tab" data-tab="work" type="button">Keep working it</button>`
                 : `<button class="btn primary" data-act="tab" data-tab="work" type="button">Work it to ${PASS}</button>`}
     </div>`;
 }
 
+/* Work it */
 function workPanel(i){
   const v = latest(i);
-  if (!v) return `<div><p class="label">Step five</p><h2 style="margin-top:6px">Work it<span class="knot">.</span></h2><p class="lede">Score the idea first. Then revise here and rescore until it clears ${PASS}.</p></div>
-    ${vetoNote(i)}
-    <div class="empty"><div class="actions">${scoreButtons(i,"Score it")}${busyFor("score","Running the RED+ Filter")}</div></div>`;
-  const r = revision[i.id]; const c = coach[i.id];
+  if (!v) return head("Step six","Work it",".","Score the idea first. Then revise here and rescore until it clears 40.") + `<div class="empty"><button class="btn primary" data-act="tab" data-tab="questions" type="button">Go to the questions</button></div>`;
   const t = total(v);
-  const weakest = DIMS.map(d=>({d, s:scoreOf(v,d.k)})).sort((a,b)=>a.s-b.s).slice(0,2);
+  const failed = failedTests(v);
+  const byDim = DIMS.map(d=>({d, s:scoreOf(v,d.k), ts:failed.filter(x=>x.d===d.k)})).filter(x=>x.ts.length).sort((a,b)=>a.s-b.s);
+  const done = i.fixDone || {};
+  const doneCount = failed.filter(x=>done[x.id]).length;
   return `
-    <div><p class="label">Step five</p><h2 style="margin-top:6px">Work it<span class="knot">.</span></h2><p class="lede">Version ${esc(v.n)} is at ${esc(t)}. ${t>=PASS?"It passes. Tighten it or move to approval.":"It needs "+(PASS-t)+" more. Weakest: "+weakest.map(x=>esc(x.d.name)+" "+x.s).join(", ")+"."}</p></div>
-    ${vetoNote(i)}
-    ${(v.fixes||[]).length?`<div><p class="label" style="margin-bottom:10px">Priority fixes</p><ol class="fixes">${v.fixes.map(f=>`<li><span>${esc(f)}</span></li>`).join("")}</ol></div>`:""}
+    ${head("Step six","Work it",".",`Version ${esc(v.n)} is at ${esc(t)}. ${t>=PASS ? "It passes. Tighten it or move to approval." : `It needs ${Math.ceil((PASS-t)/2)} more yes answers.`} Edit the working version, run the stick, then answer the questions again for version ${v.n+1}.`)}
+    ${v.answers ? `<div><p class="label" style="margin-bottom:6px">Fix plan, weakest first · ${doneCount} of ${failed.length} done</p>
+      ${byDim.length ? byDim.map(x=>`<p class="plandim">${esc(x.d.name)} <span>${x.s}</span></p>${x.ts.map(tt=>`<div class="planrow ${done[tt.id]?"done":""}"><input type="checkbox" class="tickbox" data-act="fixdone" data-t="${tt.id}" ${done[tt.id]?"checked":""} aria-label="Mark ${esc(tt.id)} done"><div><div class="pt">${esc(tt.fix)}</div><div class="pf">${esc(tt.id)}: ${esc(tt.fail)}</div></div></div>`).join("")}`).join("") : `<p class="muted">Every test passed.</p>`}
+    </div>` : (v.fixes||[]).length ? `<ol class="fixes">${v.fixes.map(f=>`<li><span>${esc(f)}</span></li>`).join("")}</ol>` : ""}
     <div class="two">
       <div class="box yel">
         <p class="label" style="color:var(--ink)">Working version</p>
-        <textarea id="working" data-f="working" rows="9" aria-label="Working version">${esc(i.working || v.text)}</textarea>
-        <div class="actions">${vetoed(i) ? `<button class="btn ghost" data-act="rescoreforce" type="button" ${dis()}>Override veto, rescore</button>` : `<button class="btn ink" data-act="rescore" type="button" ${dis()}>Rescore as version ${esc(v.n+1)}</button>`}${busyFor("score","Rescoring")}</div>
+        <textarea id="working" data-f="working" rows="10" aria-label="Working version">${esc(i.working || v.text)}</textarea>
+        <div class="actions"><button class="btn ink" data-act="gostick" type="button">Hit it with the Simple Stick</button><button class="btn" data-act="tab" data-tab="questions" type="button">Answer for version ${v.n+1}</button></div>
       </div>
       <div class="box">
-        <p class="label">Claude's revision</p>
-        <input type="text" id="revdir" placeholder="Optional direction, like keep it under 40 words">
-        <div class="actions"><button class="btn" data-act="revise" type="button" ${dis()}>${r?"Draft another":"Draft a revision"}</button>${busyFor("revise","Rewriting")}</div>
-        ${r?`<pre>${esc(r.text)}</pre>${r.changes.length?`<ul class="changes">${r.changes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="actions"><button class="btn small" data-act="userev" type="button">Use as working version</button></div>`:`<p class="muted" style="margin:0;font:italic 400 15px var(--display)">Claude rewrites against the priority fixes. You decide what stays.</p>`}
+        <p class="label">App read of the working version</p>
+        <div class="lc" id="lc-work">${checkRows(i.working || v.text, i)}</div>
       </div>
     </div>
-    <div class="box">
-      <p class="label">Ask the coach</p>
-      <div class="coach"><input type="text" id="coachq" placeholder="How do I make this pass the logo cover test?" aria-label="Question for the coach"><button class="btn" data-act="coach" type="button" ${dis()}>Ask</button></div>
-      ${busyFor("coach","Thinking")}
-      ${c?`<div><p style="margin:4px 0;font:italic 600 14px var(--display)">${esc(c.q)}</p><p class="answer">${esc(c.a)}</p></div>`:""}
-    </div>
-    <div>
-      <p class="label" style="margin-bottom:10px">Score by version</p>
-      <div class="trend">${trendSVG(i)}</div>
-    </div>
+    <div><p class="label" style="margin-bottom:10px">Score by version</p><div class="trend">${trendSVG(i)}</div></div>
     <div class="vers">${i.versions.slice().reverse().map(x=>`
-      <details class="ver"><summary><span class="vn">V${esc(x.n)}</span><span class="vs">${esc(total(x))}<small>/50</small></span><span class="vd">${esc(x.verdict)}</span><span class="vd">${esc(fmtDate(x.at))}</span></summary><pre>${esc(x.text)}</pre></details>`).join("")}
+      <details class="ver"><summary><span class="vn">V${esc(x.n)}</span><span class="vs">${esc(total(x))}<small>/50</small></span><span class="vd">${esc(verdictOf(x))} · ${DIMS.map(d=>d.name.split(" ")[0].slice(0,4)+" "+scoreOf(x,d.k)).join(" · ")}</span><span class="vd">${esc(fmtDate(x.at))}</span></summary><pre>${esc(x.text)}</pre></details>`).join("")}
     </div>`;
 }
 
+/* Approve */
 function approvePanel(i){
-  const v = latest(i); const g = gate(i);
+  const v = latest(i); const g = gate(i); const reads = checklistRead(i); const cv = crazyVerdict(i.crazy);
   return `
-    <div><p class="label">Step six</p><h2 style="margin-top:6px">Approve<span class="knot">.</span></h2><p class="lede">No work ships until it clears ${PASS} and every checklist item is true. Claude gives its read. You make the call.</p></div>
+    ${head("Step seven","Approve",".","Nothing ships until it is Worthy, clears 40, and every checklist item is true. The app gives its read. You make the call.","approval")}
     ${i.approvedAt ? `<div class="stamp"><div><b>Approved</b><div>Version ${esc(v?v.n:"")} at ${esc(g.t)} of 50, ${esc(new Date(i.approvedAt).toLocaleDateString())}</div></div><button class="btn small" data-act="unapprove" type="button">Reopen</button></div>` : ""}
-    <div class="gate">
-      <div class="gatebox ${g.scoreOk?"ok":"no"}"><span class="ic">${g.scoreOk?"✓":"!"}</span><div><b>Score ${g.t==null?"not run":g.t+" of 50"}</b><span>${g.scoreOk?"Clears the 40 point bar.":g.t==null?"Run the score first.":"Needs "+(PASS-g.t)+" more points."}</span></div></div>
-      <div class="gatebox ${g.checksOk?"ok":"no"}"><span class="ic">${g.checksOk?"✓":"!"}</span><div><b>Checklist ${g.checks} of ${CHECKS.length}</b><span>${g.checksOk?"Every item confirmed.":"Confirm every item to approve."}</span></div></div>
+    <div class="gate g3">
+      <div class="gatebox ${g.worthy?"ok":"no"}"><span class="ic">${g.worthy?"✓":"!"}</span><div><b>${g.worthy?"Worthy":cv.state==="none"?"Crazy One not run":"Not Worthy"}</b><span>${g.worthy?"It is us.":"The Crazy One has to pass."}</span></div></div>
+      <div class="gatebox ${g.scoreOk?"ok":"no"}"><span class="ic">${g.scoreOk?"✓":"!"}</span><div><b>Score ${g.t==null?"not run":g.t+" of 50"}</b><span>${g.scoreOk?"Clears the 40 point bar.":g.t==null?"Score it first.":"Needs "+(PASS-g.t)+" more points."}</span></div></div>
+      <div class="gatebox ${g.checksOk?"ok":"no"}"><span class="ic">${g.checksOk?"✓":"!"}</span><div><b>Checklist ${g.checks} of ${CHECKS.length}</b><span>${g.checksOk?"Every item confirmed.":"Confirm every item."}</span></div></div>
     </div>
-    <div class="checks">${CHECKS.map((c,k)=>{
-      const ai = v && v.checklistAI ? v.checklistAI[k] : null;
+    <div class="checks">${CHECKS.map((c,k)=>{ const r = reads[k];
       return `<div class="check"><input type="checkbox" id="ck${k}" data-ck="${k}" ${i.checklist[k]?"checked":""}>
-        <label for="ck${k}">${esc(c)}${ai&&ai.why?`<span class="ai">Claude: ${esc(ai.why)}</span>`:""}</label>
-        ${ai?`<span class="flag ${ai.ok?"y":"n"}">${ai.ok?"Claude: yes":"Claude: no"}</span>`:"<span></span>"}</div>`;}).join("")}
+        <label for="ck${k}">${esc(c)}${r&&r.why?`<span class="ai">App read: ${esc(r.why)}</span>`:""}</label>
+        ${r?`<span class="flag ${r.ok?"y":"n"}">${r.ok?"App: yes":"App: no"}</span>`:"<span></span>"}</div>`;}).join("")}
     </div>
     <div class="actions">
       ${i.approvedAt ? "" : `<button class="btn primary" data-act="approve" type="button" ${g.ready?"":"disabled"}>Approve version ${esc(v?v.n:"")}</button>`}
-      ${!g.scoreOk && v ? `<button class="btn" data-act="tab" data-tab="work" type="button">Back to Work it</button>` : ""}
+      <button class="btn small" data-act="checkapp" type="button" ${v?"":"disabled"}>Check what the app reads as yes</button>
+      ${!g.worthy ? `<button class="btn" data-act="tab" data-tab="crazy" type="button">Back to The Crazy One</button>` : !g.scoreOk && v ? `<button class="btn" data-act="tab" data-tab="work" type="button">Back to Work it</button>` : ""}
       <button class="btn ghost" data-act="copy" type="button" ${v?"":"disabled"}>Copy review</button>
       <span id="copied" class="muted" style="font-size:13px"></span>
     </div>`;
@@ -1072,133 +1492,233 @@ function approvePanel(i){
 
 function reviewText(i){
   const v = latest(i); if (!v) return "";
-  const c = i.crazy, s = i.stick;
-  return `${c ? `THE CRAZY ONE
-Asset: ${i.title}
-Cut List: ${c.cut}
-Stands For: ${c.stands}
-Honors: ${c.honors}
-Trade Off: ${c.tradeoff}
-Basics Check: Product ${c.basics.product} / Message ${c.basics.message} / Delivery ${c.basics.delivery}
-Verdict: ${c.verdict}${c.reason?"\nReason: "+c.reason:""}
+  const c = i.crazy, cv = crazyVerdict(c), s = i.stick, sn = v.sanity || {};
+  const lines = [];
+  lines.push("THE CRAZY ONE", "", `Asset: ${i.title}`, `Cut List: ${String(c.cut||"").split(/\n+/).filter(Boolean).join("; ")}`, `Stands For: ${c.stands}`, `Honors: ${[c.honorWho, c.honorWhat].filter(Boolean).join(", ")}`,
+    `Only Us: ${c.anyone===false?"Yes":"No"}. ${c.anyoneWhy}`, `Critic: ${c.critic}`, `Trade Off: ${c.tradeoff}`,
+    `Basics Check: Product ${c.basics.product||"open"} / Message ${c.basics.message||"open"} / Delivery ${c.basics.delivery||"open"}`,
+    `Verdict: ${cv.state==="none"?"Not run":cv.state}${cv.reason?". "+cv.reason:""}${i.vetoOverride&&cv.state!=="Worthy"?" (veto overridden)":""}`, "");
+  if (s) lines.push("THE SIMPLE STICK", "", `Cut: ${s.cut.join("; ") || "Nothing"}`, `Elevate: ${s.elevate || "None"}`, `Ten Second Read: ${s.tenSecond}`, `One Idea: ${s.oneIdea}`, `The Fix: ${s.fix}`, "");
+  lines.push("RED+ FILTER REVIEW", "", `Asset: ${i.title} (${i.brand}, ${i.type})`, `Objective: ${i.objective}`, `Audience: ${i.audience}`, `One idea: ${i.oneIdea}`, "",
+    `OVERALL: ${total(v)}/50`, `VERDICT: ${total(v)>=PASS?"Pass":"Fail"} (${verdictOf(v)})${i.approvedAt?"\nAPPROVED: "+new Date(i.approvedAt).toLocaleDateString():""}`, "");
+  DIMS.forEach(d=>{ const wf = worksFails(v,d.k); const n = (v.notes||{})[d.k]||{};
+    lines.push(`${d.name}, ${d.sub}: ${scoreOf(v,d.k)}/10`, `What works: ${wf.works.concat(n.works?[n.works]:[]).join(" ") || "Nothing yet."}`, `What fails: ${wf.fails.concat(wf.un.map(x=>x+" (unanswered)")).concat(n.fails?[n.fails]:[]).join(" ") || "Nothing."}`, ""); });
+  lines.push(`Culture Connector: ${sn.culture||""}`, `Brand Enabler: ${sn.enabler||""}`, `Data Hacker: ${[sn.behavior, sn.metric].filter(Boolean).join(". Metric: ")}`, "", "Priority fixes:");
+  fixesOf(v).forEach((f,n)=>lines.push(`${n+1}. ${f}`));
+  lines.push("", `Version ${v.n}:`, v.text);
+  return lines.join("\n");
+}
 
-` : ""}${s ? `THE SIMPLE STICK
-Cut: ${s.cut.join("; ")}
-Elevate: ${s.elevate}
-Ten Second Read: ${s.tenSecond}
-One Idea: ${s.oneIdea}
-The Fix: ${s.fix}
-
-` : ""}RED+ FILTER REVIEW
-Asset: ${i.title} (${i.brand}, ${i.type})
-Objective: ${i.objective}
-Audience: ${i.audience}
-One idea: ${v.oneIdea || i.oneIdea}
-
-OVERALL: ${total(v)}/50
-VERDICT: ${total(v)>=PASS?"Pass":"Fail"} (${v.verdict})${i.approvedAt?"\nAPPROVED: "+new Date(i.approvedAt).toLocaleDateString():""}
-
-${DIMS.map(d=>`${d.name}, ${d.sub}: ${scoreOf(v,d.k)}/10
-What works: ${v.scores[d.k].works}
-What fails: ${v.scores[d.k].fails}`).join("\n\n")}
-
-Culture Connector: ${v.sanity.culture}
-Brand Enabler: ${v.sanity.enabler}
-Data Hacker: ${v.sanity.data}
-
-Priority fixes:
-${(v.fixes||[]).map((f,n)=>(n+1)+". "+f).join("\n")}
-
-Version ${v.n}:
-${v.text}`;
+/* ---------- The Rulebook (built from the same data the engine runs on) ---------- */
+const RB_SECTIONS = [["order","The order"],["crazy","The Crazy One"],["stick","The Simple Stick"],["tests","RED+ tests"],["verdict","Verdict"],["approval","Approval"],["lists","Word lists"]];
+function rulebook(){
+  const sec = (id, surface, label, title, knot, body) => `<section class="panel rbsec ${surface}" id="rb-${id}" aria-labelledby="rbh-${id}"><div><p class="label">${esc(label)}</p><h2 id="rbh-${id}" style="margin-top:6px">${esc(title)}<span class="knot">${knot}</span></h2></div>${body}</section>`;
+  const cur0 = cur();
+  const order = `<ol class="rbsteps">${STEPS.map((st,n)=>`<li><span class="rbn">${n+1}</span><div><b>${esc(st.lab)}</b><span>${esc(st.sub)}</span></div></li>`).join("")}</ol>
+    <p class="lede" style="margin:0">The Crazy One asks if it is us. The Simple Stick asks if it is as simple as it can be. RED+ asks if it is good enough to ship. Always in that order.</p>`;
+  const crazy = `
+    <p class="lede" style="margin:0">RED+ asks if the work is good. The Crazy One asks if the work is us. It runs before scoring and it has veto power. Not Worthy work does not get scored.</p>
+    <div class="rbgrid">
+      <div class="rbcard"><p class="label">The five questions</p><ol class="fiveq">${FIVEQ.map(q=>`<li><span>${esc(q)}<span class="qmark">?</span></span></li>`).join("")}</ol></div>
+      <div class="rbcard"><p class="label">A vague answer counts as no</p>
+        <p class="rbp">Blank. Under three words, or under two for a name. A non answer: ${esc(VAGUE_LIST.join(", "))}. A hedge: ${esc(VAGUE_HEDGES.join(", "))}.</p>
+        <p class="label" style="margin-top:14px">Basics check</p>
+        <p class="rbp">Product is the plate. Message is what we say. Delivery is the room, the service and the channel. Each one is Clear or Broken.</p></div>
+    </div>
+    <div><p class="label" style="margin-bottom:10px">Not Worthy, in priority order. The first one that hits is the single biggest reason.</p>
+      <div class="rbrows">${CRAZY_RULES.map((r,n)=>`<div class="rbrow"><span class="rbn">${n+1}</span><div><b>${esc(r.rule)}</b><span>${esc(r.why)}</span></div></div>`).join("")}</div></div>
+    <div class="veto"><b>The override</b>You can override the veto to see a score. Approval stays locked until the verdict is Worthy.</div>`;
+  const stick = `
+    <p class="lede" style="margin:0">From Ken Segall. When work came to Jobs overbuilt, he hit it with the simple stick. It edits. It never scores. It can be swung on any asset, any time.</p>
+    <div class="rbgrid">${SWINGS.map((w,n)=>`<div class="rbcard"><p class="label">Swing ${n+1}</p><h3 class="rbh3">${esc(w.q)}<span class="qmark">?</span></h3><p class="rbp">${esc(w.d)}</p></div>`).join("")}</div>
+    <div class="rbgrid">
+      <div class="rbcard"><p class="label">The rules</p><ol class="rbol">${STICK_RULES.map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>
+      <div class="rbcard"><p class="label">What the app flags to cut</p><ul class="rbul">${STICK_FLAGS.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+        <p class="rbp" style="margin-top:10px">Ten second read: ${BUDGET_SECONDS} seconds at ${WORDS_PER_SECOND} words per second, so about ${BUDGET_SECONDS*WORDS_PER_SECOND} words.</p></div>
+    </div>
+    <p class="rbp"><b>Output, every time:</b> Cut, Elevate, Ten Second Read, One Idea, The Fix.</p>`;
+  const tests = `
+    <p class="lede" style="margin:0">Five yes or no tests per dimension, two points each, fifty total. ${PASS} passes. An unanswered test counts as no. Where the text can answer for itself, the app gives its read. Your call always wins.</p>
+    ${DIMS.map(d=>`<div class="rbdim">
+      <header><h3>${esc(d.name)}<span>${esc(d.sub)}</span></h3><p>${esc(d.q)}<span class="qmark">?</span></p></header>
+      ${TESTS.filter(t=>t.d===d.k).map(t=>`<div class="rbtest">
+        <span class="rbid">${esc(t.id)}</span>
+        <div><b>${esc(t.q)}<span class="qmark">?</span></b><span class="rbhelp">${esc(t.help)}</span>${t.auto?`<span class="rbauto"><span class="atag">App read</span>${esc(t.auto)}</span>`:""}</div>
+        <div class="rbfix"><span class="label">The fix</span>${esc(t.fix)}</div>
+      </div>`).join("")}
+    </div>`).join("")}
+    <div class="rbcard"><p class="label">Sanity checks, not scored</p><p class="rbp"><b>Culture Connector.</b> What human or cultural truth is it attached to, and would anyone share it? <b>Brand Enabler.</b> How does a GM run it on a busy shift, and does it run clean? <b>Data Hacker.</b> What exact behavior changes, and what metric proves it? These feed the approval checklist.</p></div>`;
+  const verdict = `
+    <p class="lede" style="margin:0">Every review forces one verdict. The rule sets it. You can force a different one on the score screen.</p>
+    <div class="rbrows">${VERDICT_RULES.map(r=>`<div class="rbrow"><span class="verdict ${verdictCls(r.v)}">${esc(r.v)}</span><div><span>${esc(r.when)}</span></div></div>`).join("")}</div>
+    <p class="rbp"><b>Rules are checked top down.</b> Priority fixes are the failed tests from the weakest dimension first, top three. If a veto was overridden, clearing it is the first fix.</p>`;
+  const approval = `
+    <p class="lede" style="margin:0">No work ships until it is strategically clear, operationally usable, and strong enough to survive the RED+ review.</p>
+    <div class="rbgrid three">
+      <div class="rbcard"><p class="label">Gate one</p><h3 class="rbh3">Worthy<span class="knot">.</span></h3><p class="rbp">The Crazy One verdict.</p></div>
+      <div class="rbcard"><p class="label">Gate two</p><h3 class="rbh3">${PASS} or more<span class="knot">.</span></h3><p class="rbp">The RED+ total, overrides included.</p></div>
+      <div class="rbcard"><p class="label">Gate three</p><h3 class="rbh3">Eight of eight<span class="knot">.</span></h3><p class="rbp">Every checklist item confirmed by you.</p></div>
+    </div>
+    <div class="rbrows">${CHECKS.map((c,n)=>`<div class="rbrow"><span class="rbn">${n+1}</span><div><b>${esc(c)}</b><span>App read: ${esc(CHECK_BASIS[n])}</span></div></div>`).join("")}</div>
+    <p class="rbp">Unchecking any item, or an override that drops the total under ${PASS}, reopens an approved idea.</p>`;
+  const lists = `
+    <p class="lede" style="margin:0">The exact words the app looks for. Matching is whole words, any case.</p>
+    <div class="rbgrid">${Object.values(LISTS).map(l=>`<div class="rbcard"><p class="label">${esc(l.label)}</p><p class="rbp" style="margin-bottom:8px"><i>${esc(l.use)}</i></p><div class="rbwords">${l.words.map(w=>`<span>${esc(w)}</span>`).join("")}</div></div>`).join("")}
+      <div class="rbcard"><p class="label">Morning Belle guardrails</p><p class="rbp">Guest copy is ALL CAPS or all lowercase, never mixed. The only emoji is 🌱. No Meritage or RSM branding on guest assets. Both are checked on every read when the brand is Morning Belle.</p></div>
+    </div>`;
+  return `
+    <div class="top rbtop">
+      <div><p class="label">Red String Marketing</p><h1 style="margin-top:8px">The rulebook<span class="knot">.</span></h1>
+        <p class="lede">Every rule the scorer runs on. Nothing leaves the app. This page is built from the same rules the engine uses, so it can never drift from the scoring.</p>
+        <div class="tools">${cur0 ? `<button class="btn primary" data-act="backidea" type="button">Back to ${esc(cur0.title || "the idea")}</button>` : ""}<button class="btn" data-act="copyrules" type="button">Copy the rulebook</button><span id="rbcopied" class="muted" style="font-size:13px;align-self:center"></span></div>
+      </div>
+    </div>
+    <nav class="rbnav" aria-label="Rulebook sections">${RB_SECTIONS.map(([id,l])=>`<button type="button" data-act="rbjump" data-sec="${id}">${esc(l)}</button>`).join("")}</nav>
+    <div class="rbwrap">
+      ${sec("order","yel","Start here","The order",".",order)}
+      ${sec("crazy","","Is this us","The Crazy One","?",crazy)}
+      ${sec("stick","yel","Is it as simple as it can be","The Simple Stick",".",stick)}
+      ${sec("tests","","Is it good enough to ship","RED+ tests",".",tests)}
+      ${sec("verdict","ink","Force one verdict","The verdict rule",".",verdict)}
+      ${sec("approval","","The last gate","Approval",".",approval)}
+      ${sec("lists","yel","What the app reads","Word lists",".",lists)}
+    </div>`;
+}
+function rulebookText(){
+  const L = [];
+  L.push("RED STRING SCORER: THE RULEBOOK", "", "THE ORDER");
+  STEPS.forEach((s,n)=>L.push(`${n+1}. ${s.lab}. ${s.sub}.`));
+  L.push("", "THE CRAZY ONE", "Runs before RED+ with veto power. Not Worthy work does not get scored.", "", "Five questions:");
+  FIVEQ.forEach((q,n)=>L.push(`${n+1}. ${q}?`));
+  L.push("", `A vague answer counts as no: blank, under three words, a non answer (${VAGUE_LIST.join(", ")}), or a hedge (${VAGUE_HEDGES.join(", ")}).`, "Basics check: Product (the plate), Message, Delivery (the room, the service, the channel). Each Clear or Broken.", "", "Not Worthy, in priority order:");
+  CRAZY_RULES.forEach((r,n)=>L.push(`${n+1}. ${r.rule} ${r.why}`));
+  L.push("Override: you can override the veto to see a score. Approval stays locked until Worthy.", "", "THE SIMPLE STICK", "Edits only. Never scores. Never adds.");
+  SWINGS.forEach((w,n)=>L.push(`Swing ${n+1}. ${w.q}? ${w.d}`));
+  STICK_RULES.forEach((r,n)=>L.push(`Rule ${n+1}. ${r}`));
+  L.push(`Flags: ${STICK_FLAGS.join(", ")}.`, `Ten second read: about ${BUDGET_SECONDS*WORDS_PER_SECOND} words at ${WORDS_PER_SECOND} words per second.`, "Output: Cut, Elevate, Ten Second Read, One Idea, The Fix.", "", "RED+ TESTS", `Five per dimension, two points each, fifty total. ${PASS} passes. Unanswered counts as no.`);
+  DIMS.forEach(d=>{ L.push("", `${d.name}, ${d.sub}. ${d.q}?`); TESTS.filter(t=>t.d===d.k).forEach(t=>L.push(`${t.id}. ${t.q}? ${t.help}${t.auto?" App read: "+t.auto:""} Fix: ${t.fix}`)); });
+  L.push("", "VERDICT RULE");
+  VERDICT_RULES.forEach(r=>L.push(`${r.v}: ${r.when}`));
+  L.push("Priority fixes: failed tests from the weakest dimension first, top three.", "", "APPROVAL", `Gates: Worthy, ${PASS} or more, and all eight checklist items confirmed.`);
+  CHECKS.forEach((c,n)=>L.push(`${n+1}. ${c} App read: ${CHECK_BASIS[n]}`));
+  L.push("", "WORD LISTS");
+  Object.values(LISTS).forEach(l=>L.push(`${l.label} (${l.use}): ${l.words.join(", ")}`));
+  L.push("Morning Belle guardrails: guest copy ALL CAPS or all lowercase, only the 🌱 emoji, no Meritage or RSM branding.");
+  return L.join("\n");
 }
 
 /* ---------- Events ---------- */
 document.addEventListener("click", async e=>{
-  const b = e.target.closest("[data-act]"); if (!b) return;
+  const b = e.target.closest("[data-act]"); if (!b || b.tagName === "SELECT") return;
+  if (b.tagName === "INPUT" && b.type === "checkbox") return; // handled on change
   const act = b.dataset.act; const i = cur();
-  if (act!=="delete") confirmDelete = false;
-  if (act==="new"){ const n = newIdea(); ideas.push(n); currentId = n.id; tab = "brief"; errorMsg=""; render(); setTimeout(()=>{ const f=$("#f-title"); if(f) f.focus(); },0); return; }
-  if (act==="open"){ currentId = b.dataset.id; const x = cur(); tab = x && latest(x) ? (x.approvedAt?"approve":"score") : (x && x.crazy ? "crazy" : "brief"); errorMsg=""; render(); return; }
-  if (act==="tab"){ if (i) syncEditors(i); tab = b.dataset.tab; render(); window.scrollTo({top:0}); return; }
+  if (act !== "delete") confirmDelete = false;
+  if (act !== "score" && act !== "scoreforce") confirmScore = false;
+  if (act==="rules"){ view = "rules"; rbTarget = b.dataset.sec || ""; errorMsg=""; render(); return; }
+  if (act==="backidea"){ view = "idea"; render(); window.scrollTo({top:0}); return; }
+  if (act==="rbjump"){ const el = document.getElementById("rb-" + b.dataset.sec); if (el) el.scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); return; }
+  if (act==="copyrules"){ try{ await navigator.clipboard.writeText(rulebookText()); $("#rbcopied").textContent = "Copied."; }catch(err){ $("#rbcopied").textContent = "Copy was blocked by the browser."; } return; }
+  if (act==="new"){ view = "idea"; const n = newIdea(); ideas.push(n); currentId = n.id; tab = "brief"; errorMsg=""; notice=""; render(); setTimeout(()=>{ const f=$("#f-title"); if(f) f.focus(); },0); return; }
+  if (act==="open"){ view = "idea"; currentId = b.dataset.id; const x = cur(); tab = latest(x) ? (x.approvedAt?"approve":"score") : crazyVerdict(x.crazy).state!=="none" ? "crazy" : "brief"; errorMsg=""; notice=""; render(); return; }
+  if (act==="tab"){ view = "idea"; tab = b.dataset.tab; errorMsg=""; notice=""; render(); window.scrollTo({top:0}); return; }
   if (act==="dismiss"){ errorMsg=""; render(); return; }
+  if (act==="dismissn"){ notice=""; render(); return; }
   if (!i) return;
-  if (act==="genq") return genQuestions();
-  if (act==="crazy") return runCrazy();
-  if (act==="stick") return runStick();
-  if (act==="openstick"){ stickOpen[i.id] = true; render(); return; }
-  if (act==="closestick"){ stickOpen[i.id] = false; render(); return; }
-  if (act==="usestick"){
-    const s = i.stick; if (!s) return;
-    if (latest(i)) { i.working = s.fix; tab = "work"; } else { i.work = s.fix; tab = "brief"; }
-    stickOpen[i.id] = false; touch(i); render(); return;
+  const yn = b.dataset.v === "1";
+  switch(act){
+    case "cyn": { const f = b.dataset.f; i.crazy[f] = i.crazy[f] === yn ? null : yn; break; }
+    case "cbasic": { const f = b.dataset.f; const val = yn ? "Clear" : "Broken"; i.crazy.basics[f] = i.crazy.basics[f] === val ? null : val; break; }
+    case "overrideveto": i.vetoOverride = true; break;
+    case "restoreveto": i.vetoOverride = false; break;
+    case "ans": { const id = b.dataset.t; const effNow = effAnswers(i)[id]; if (i.tests[id] === yn) delete i.tests[id]; else if (effNow.src==="app" && effNow.a === yn) i.tests[id] = yn; else i.tests[id] = yn; break; }
+    case "appall": i.tests = {}; break;
+    case "san": { const f = b.dataset.f; i.sanity[f] = i.sanity[f] === yn ? null : yn; break; }
+    case "score": return scoreVersion(i, false);
+    case "scoreforce": return scoreVersion(i, true);
+    case "smode": { const s = i.stickSession; if (!s || s.mode === b.dataset.m) return; commitSession(s); s.mode = b.dataset.m; if (s.mode==="words") s.tool = "cut"; break; }
+    case "stool": { const s = i.stickSession; if (!s) return; s.tool = b.dataset.t; break; }
+    case "tok": {
+      const s = i.stickSession; if (!s) return; const k = Number(b.dataset.k); const tokens = sessionTokens(s); const tk = tokens[k] || "";
+      if (s.tool === "elev" && b.dataset.force !== "cut"){ s.elev = String(s.elev||"").trim() === tk.trim() ? "" : tk.trim(); s.cuts = s.cuts.filter(x=>x!==k); }
+      else { s.cuts = s.cuts.includes(k) ? s.cuts.filter(x=>x!==k) : s.cuts.concat([k]); if (String(s.elev||"").trim() === tk.trim() && s.cuts.includes(k)) s.elev = ""; s.noCut = false; }
+      break;
+    }
+    case "cutall": { const s = i.stickSession; if (!s) return; const tokens = sessionTokens(s); const seen = new Set(); tokens.forEach((tk,k)=>{ if (tokenFlags(tk, s.mode, seen, i.brand==="Morning Belle").length && !s.cuts.includes(k) && tk.trim() !== String(s.elev||"").trim()) s.cuts.push(k); }); break; }
+    case "nocut": if (i.stickSession) i.stickSession.noCut = true; break;
+    case "sunelev": if (i.stickSession) i.stickSession.elev = ""; break;
+    case "sread": { const s = i.stickSession; if (s) s.readOk = s.readOk === yn ? null : yn; break; }
+    case "sone": { const s = i.stickSession; if (s) s.oneOk = s.oneOk === yn ? null : yn; break; }
+    case "sreset": { const s = i.stickSession; if (!s) return; const keep = {persona:s.persona}; i.stickSession = Object.assign(newSession(i), keep); i.stickSession.original = s.original; i.stickSession.base = s.original; i.stickSession.src = s.src; break; }
+    case "sstart": i.stickSession = newSession(i); break;
+    case "sapply": return applyStick(i);
+    case "gostick": { const w = $("#working"); if (w) i.working = w.value; i.stickSession = newSession(i); tab = "stick"; touch(i); render(); window.scrollTo({top:0}); return; }
+    case "adj": case "reset": {
+      const v = latest(i); if (!v) return; v.override = v.override || {}; const k = b.dataset.k; const base = baseScore(v,k);
+      if (act==="reset") delete v.override[k];
+      else { const nv = Math.max(0, Math.min(10, scoreOf(v,k) + Number(b.dataset.d))); if (nv === base) delete v.override[k]; else v.override[k] = nv; }
+      if (total(v) < PASS) i.approvedAt = null; break;
+    }
+    case "vforce": { const v = latest(i); if (!v) return; v.verdictForced = b.dataset.v === autoVerdict(v) ? null : b.dataset.v; break; }
+    case "vauto": { const v = latest(i); if (v) v.verdictForced = null; break; }
+    case "approve": if (!gate(i).ready) return; i.approvedAt = Date.now(); break;
+    case "unapprove": i.approvedAt = null; break;
+    case "checkapp": { const r = checklistRead(i); i.checklist = i.checklist.map((x,k)=> x || !!(r[k] && r[k].ok)); break; }
+    case "delete": {
+      if (!confirmDelete){ confirmDelete = true; render(); return; }
+      confirmDelete = false; ideas = ideas.filter(x=>x.id!==i.id); Store.remove(i.id);
+      currentId = (ideas.find(x=>!x.example) || ideas[0] || {}).id || null; tab = "brief"; render(); return;
+    }
+    case "copy": {
+      try{ await navigator.clipboard.writeText(reviewText(i)); $("#copied").textContent = "Copied."; }
+      catch(err){ $("#copied").textContent = "Copy was blocked by the browser."; }
+      return;
+    }
+    default: return;
   }
-  if (act==="score") return scoreIt(currentText(i));
-  if (act==="scoreforce") return scoreIt(currentText(i), true);
-  if (act==="rescore"||act==="rescoreforce"){ syncEditors(i); return scoreIt(i.working, act==="rescoreforce"); }
-  if (act==="revise") return draftRevision();
-  if (act==="coach") return askCoach();
-  if (act==="userev"){ const r = revision[i.id]; if (r){ i.working = r.text; touch(i); render(); const w=$("#working"); if(w) w.focus(); } return; }
-  if (act==="adj"||act==="reset"){
-    const v = latest(i); if (!v) return; v.override = v.override || {};
-    const k = b.dataset.k;
-    if (act==="reset") delete v.override[k];
-    else { const nv = clamp(scoreOf(v,k) + Number(b.dataset.d)); if (nv===clamp(v.scores[k].score)) delete v.override[k]; else v.override[k] = nv; }
-    if (total(v) < PASS) i.approvedAt = null;
-    touch(i); render(); return;
-  }
-  if (act==="approve"){ if (gate(i).ready){ i.approvedAt = Date.now(); touch(i); render(); } return; }
-  if (act==="unapprove"){ i.approvedAt = null; touch(i); render(); return; }
-  if (act==="delete"){
-    if (!confirmDelete){ confirmDelete = true; render(); return; }
-    confirmDelete = false; ideas = ideas.filter(x=>x.id!==i.id); Store.remove(i.id);
-    currentId = (ideas.find(x=>!x.example) || ideas[0] || {}).id || null; tab = "brief"; render(); return;
-  }
-  if (act==="copy"){
-    try{ await navigator.clipboard.writeText(reviewText(i)); $("#copied").textContent = "Copied."; }
-    catch(err){ $("#copied").textContent = "Copy was blocked by the browser."; }
-    return;
-  }
+  touch(i); render();
 });
 
 document.addEventListener("input", e=>{
   const i = cur(); if (!i) return;
   const el = e.target;
-  if (el.dataset.f){
+  if (el.dataset.f && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")){
     i[el.dataset.f] = el.value;
     if (el.dataset.f==="title"){ const h=$(".top h1"); if(h) h.innerHTML = knotted(el.value || "Untitled idea"); }
+    if (el.dataset.f==="work"){ const lc = $("#lc-brief"); if (lc) lc.innerHTML = checkRows(el.value, i); }
+    if (el.dataset.f==="working"){ const lc = $("#lc-work"); if (lc) lc.innerHTML = checkRows(el.value, i); }
+    if (el.dataset.f==="oneIdea"){ const h = $("#oneHint"); if (h) h.textContent = countWords(el.value) + " words." + (countWords(el.value) > 25 ? " Over 25. Cut it down." : ""); }
     touchSoon(i);
-  } else if (el.dataset.qa != null){
-    i.questions[Number(el.dataset.qa)].a = el.value; touchSoon(i);
+  } else if (el.dataset.cf){
+    i.crazy[el.dataset.cf] = el.value; updateCrazyLive(i); touchSoon(i);
+  } else if (el.dataset.sf){
+    i.sanity[el.dataset.sf] = el.value; touchSoon(i);
+  } else if (el.dataset.nf){
+    const [k, f] = el.dataset.nf.split(":"); i.notes[k] = i.notes[k] || {}; i.notes[k][f] = el.value; touchSoon(i);
   }
 });
 document.addEventListener("change", e=>{
   const i = cur(); if (!i) return;
   const el = e.target;
-  if (el.dataset.ck != null){
-    i.checklist[Number(el.dataset.ck)] = el.checked;
-    if (!el.checked) i.approvedAt = null;
-    touch(i); render(); return;
-  }
-  if (el.tagName==="SELECT" && el.dataset.f){ i[el.dataset.f] = el.value; touch(i); render(); }
-});
-document.addEventListener("keydown", e=>{
-  if (e.key==="Enter" && e.target.id==="coachq"){ e.preventDefault(); askCoach(); }
+  if (el.dataset.ck != null){ i.checklist[Number(el.dataset.ck)] = el.checked; if (!el.checked) i.approvedAt = null; touch(i); render(); return; }
+  if (el.dataset.act === "fixdone"){ i.fixDone[el.dataset.t] = el.checked; touch(i); render(); return; }
+  if (el.dataset.act === "slead" && i.stickSession){ i.stickSession.lead = el.checked; touch(i); render(); return; }
+  if (el.dataset.act === "spersona" && i.stickSession){ i.stickSession.persona = el.value; touch(i); render(); return; }
+  if (el.tagName === "SELECT" && el.dataset.f){ i[el.dataset.f] = el.value; touch(i); render(); }
 });
 
 /* ---------- Boot ---------- */
-ideas = examples(); currentId = "ex-omm"; tab = "score";
+ideas = examples().map(normalize); ideas.forEach(x=>x.example = true); currentId = "ex-omm"; tab = "score";
 render();
 (async ()=>{
   await Store.init();
-  const saved = (await Store.loadAll() || []).filter(x=>x && x.id);
+  const saved = (await Store.loadAll() || []).filter(x=>x && x.id).map(x=>{ x.example = false; return normalize(x); });
   if (!saved.length) return;
-  saved.forEach(x=>{ x.versions = x.versions||[]; x.questions = x.questions||[]; x.example = false; x.checklist = (x.checklist && x.checklist.length===CHECKS.length) ? x.checklist : CHECKS.map(()=>false); });
   const ids = new Set(saved.map(x=>x.id));
-  ideas = saved.concat(examples().filter(x=>!ids.has(x.id)));
+  ideas = saved.concat(examples().map(normalize).map(x=>{ x.example = true; return x; }).filter(x=>!ids.has(x.id)));
   if (!cur() || cur().example){
     const mine = saved.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
-    currentId = mine[0].id; const x = cur(); tab = latest(x) ? (x.approvedAt?"approve":"score") : (x.crazy?"crazy":"brief");
+    currentId = mine[0].id; const x = cur();
+    tab = latest(x) ? (x.approvedAt?"approve":"score") : crazyVerdict(x.crazy).state!=="none" ? "crazy" : "brief";
   }
   render();
 })();
